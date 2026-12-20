@@ -22,8 +22,12 @@ Hình~\ref{fig:volume-return} cho thấy volume--return cùng biến động, nh
 
 \section{Niềm tin, giá và tin đồn}
 \label{sec:results-emergence}
-Hình~\ref{fig:belief-price} minh họa vòng phản hồi thịnh--suy giữa belief và giá. Trong kịch bản tin đồn tiêu cực, tỷ lệ Sell/Buy tăng từ 0,495 lên 0,997. Chênh lệch 27,5\% là mức định giá trung bình của nhóm chịu tác động thấp hơn baseline theo chú thích của bài báo; không được diễn giải thành giá thị trường giảm 27,5\%. Hình~\ref{fig:rumor} giữ ba panel về belief, tỷ lệ bán/mua và chỉ số giá.
+Ở Hình~\ref{fig:belief-price}, điểm niềm tin và chỉ số giá chuẩn hóa cùng tăng lúc đầu rồi giảm mạnh về cuối kỳ. Diễn biến này minh họa cơ chế \textit{lời tiên tri tự ứng nghiệm}. Khi nhiều tác tử kỳ vọng giá tăng, họ mua vào và đẩy giá lên. Trong vòng lặp BDI, mức giá mới lại củng cố kỳ vọng ban đầu khi tác tử cập nhật niềm tin cho phiên sau~\citep{yang2025twinmarket}.
 \begin{figure}[htbp]\centering\includegraphics[width=.62\linewidth]{assets/figures/fig11-belief-price.pdf}\caption[Đồng tiến hóa belief--giá]{Giá chỉ số chuẩn hóa và belief. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 11, tr. 8.}\label{fig:belief-price}\end{figure}
+
+Ở Hình~\ref{fig:rumor}, nhóm tiếp xúc với tin đồn tiêu cực có điểm niềm tin thấp hơn nhóm đối chứng. Trao đổi giữa các tác tử cùng quan điểm có thể tạo hiệu ứng \textit{buồng vang}, củng cố tâm lý bi quan. Mức chênh lệch 27,5\% phản ánh định giá tài sản trung bình thấp hơn ở nhóm này, không phải mức giảm giá thị trường~\citep{yang2025twinmarket}.
+
+Khi có tin đồn, tỷ lệ bán/mua (Sell/Buy) tăng từ 0,495 lên 0,997. Giá giảm có thể củng cố kỳ vọng bi quan, khiến các tác tử tiếp tục bán và đẩy giá xuống thấp hơn.
 \begin{figure}[htbp]\centering\includegraphics[width=.64\linewidth,trim=0bp 0bp 264.5bp 0bp,clip]{assets/figures/fig14-rumor.pdf}\par\smallskip
 \includegraphics[width=.64\linewidth,trim=133bp 0bp 131.5bp 0bp,clip]{assets/figures/fig14-rumor.pdf}\par\smallskip
 \includegraphics[width=.64\linewidth,trim=266bp 0bp 0bp 0bp,clip]{assets/figures/fig14-rumor.pdf}\caption[Lan truyền tin đồn]{Lan truyền tin đồn qua belief, Sell/Buy và giá; ba panel được tách và phóng lớn, giữ nguyên dữ liệu nguồn. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 14, tr. 9.}\label{fig:rumor}\end{figure}
