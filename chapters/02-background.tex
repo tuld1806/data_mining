@@ -22,7 +22,7 @@ Trong phần tổng quan nền, Bảng~1 (tr.~3) đặt TwinMarket bên cạnh c
 
 BDI là viết tắt của \textit{Belief--Desire--Intention}, hay Niềm tin--Mong muốn--Ý định. Khung BDI phân biệt thông tin mà tác tử tin, mục tiêu và cam kết hành động~\citep{rao1995bdi}. \textit{Belief} là trạng thái mà tác tử tin về kinh tế, định giá, xu hướng, tâm lý xung quanh và năng lực của mình. \textit{Desire} là mục tiêu hoặc nhu cầu tìm kiếm thông tin nảy sinh từ trạng thái đó. \textit{Intention} là lựa chọn đã cam kết, chẳng hạn mua, bán, giữ, thích, không thích hoặc đăng lại.
 
-BDI biến lời giải thích bằng ngôn ngữ thành vòng lặp có cấu trúc: quan sát, cập nhật niềm tin, hình thành mong muốn, chọn ý định, hành động và đánh giá lại. Trong TwinMarket, vòng này nối persona với chuỗi giao dịch và cho phép thông tin xã hội tác động trở lại. Tuy nhiên, việc gán câu trả lời LLM vào ba tầng không bảo đảm trạng thái nội tại ổn định. Bài báo còn có bất nhất về thang niềm tin: phần mô tả và Phụ lục E.1 nói thang 1--5, Phụ lục D.3 dùng 0--10 và Hình 11 hiển thị khoảng trên 5 (tr. 4, 8 và 38). Báo cáo giữ nguyên bất nhất này để phản biện, không tự quy đổi.
+BDI biến lời giải thích bằng ngôn ngữ thành vòng lặp có cấu trúc: quan sát, cập nhật niềm tin, hình thành mong muốn, chọn ý định, hành động và đánh giá lại. Trong TwinMarket, vòng này nối hồ sơ nhân vật với chuỗi giao dịch và cho phép thông tin xã hội tác động trở lại. Tuy nhiên, việc gán câu trả lời LLM vào ba tầng không bảo đảm trạng thái nội tại ổn định. Bài báo còn có không đồng nhất về thang niềm tin: phần mô tả và Phụ lục E.1 nói thang 1--5, Phụ lục D.3 dùng 0--10 và Hình 11 hiển thị khoảng trên 5 (tr. 4, 8 và 38). Báo cáo giữ nguyên bất nhất này để phản biện, không tự quy đổi.
 
 \section{Tính dị biệt và thiên kiến hành vi}
 
@@ -32,7 +32,7 @@ Disposition Effect mô tả xu hướng bán khoản lãi sớm và giữ khoả
 
 \section{Mạng xã hội động và lan truyền thông tin}
 
-Mạng xã hội động biểu diễn tác tử là đỉnh và quan hệ là cạnh, nhưng cho phép trọng số thay đổi theo thời gian. TwinMarket xây dựng đồng sở thích giao dịch từ lịch sử suy giảm: hành vi gần đây đóng góp nhiều hơn hành vi cũ (tr. 5; Phụ lục E.3, tr. 40--41). Trường nhận thức giới hạn bài đăng theo tương đồng, thời gian và ngưỡng. Tác tử không quan sát toàn bộ thông tin mà quan sát một tập được chọn lọc.
+Mạng xã hội động biểu diễn tác tử là đỉnh và quan hệ là cạnh, nhưng cho phép trọng số thay đổi theo thời gian. TwinMarket xây dựng đồng sở thích giao dịch từ lịch sử suy giảm: hành vi gần đây đóng góp nhiều hơn hành vi cũ (tr. 5; Phụ lục E.3, tr. 40--41). Trường nhận thức giới hạn bài đăng theo ngưỡng tương đồng và thời gian. Tác tử không quan sát toàn bộ thông tin mà quan sát một tập được chọn lọc.
 
 Điểm độ nóng (hot score) kết hợp thích, không thích và tuổi bài đăng để chọn nội dung nổi bật. Tác tử có độ trung tâm cao có thể trở thành người dẫn dắt dư luận. Nếu nhóm chỉ nhìn thấy quan điểm tương đồng, buồng vang có thể khuếch đại tin đồn. Cơ chế này nối khai phá mạng với động lực giá, nhưng mọi ngưỡng và hàm suy giảm đều là lựa chọn mô hình. Bài báo không nói tường minh xử lý thế nào khi đối số $\log_{10}(u_p-d_p+1)$ không dương; báo cáo không tự đặt quy ước thay cho tác giả.
 
