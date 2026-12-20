@@ -9,6 +9,8 @@
 \definecolor{uetblue}{RGB}{0,71,127}
 \usepackage{graphicx,booktabs,tabularx,longtable,array,amsmath,amssymb}
 \usepackage{placeins}
+\AddToHook{env/figure/after}{\FloatBarrier}
+\AddToHook{env/table/after}{\FloatBarrier}
 \usepackage[numbers,sort&compress]{natbib}
 \renewcommand{\bibfont}{\small}
 \usepackage{caption}
