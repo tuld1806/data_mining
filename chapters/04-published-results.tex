@@ -3,7 +3,7 @@
 
 \section{Ba thiết lập thí nghiệm}
 \label{sec:results-setups}
-Bài báo không dùng một cấu hình duy nhất~\citep{yang2025twinmarket}. Thí nghiệm chính có 100 tác tử GPT-4o trong năm tháng, bắt đầu ngày 15/06/2023. Thí nghiệm ổn định chạy ba lượt cho mỗi mô hình GPT-4o và Gemini-1.5-Flash trong hai tháng 15/06--15/08/2023. Thí nghiệm mở rộng có 1.000 tác tử trong một tháng 15/06--15/07/2023, với 10\%, 20\%, 40\% hoặc 80\% tác tử giao dịch mỗi ngày; toàn bộ 1.000 tác tử vẫn tương tác xã hội. Chú thích 6 của bài báo ghi thời lượng một tháng, nhưng Hình 16 vẽ trục ngày 15/06--15/11/2023. Báo cáo ghi nhận bất nhất này, không tự gán Hình 16 vào cửa sổ một tháng. Các thiết lập có độ dài và mục đích khác nhau nên không được gộp thành một kết quả duy nhất.
+Bài báo không dùng một cấu hình duy nhất~\citep{yang2025twinmarket}. Thí nghiệm chính có 100 tác tử GPT-4o trong năm tháng, bắt đầu ngày 15/06/2023. Thí nghiệm ổn định chạy ba lượt cho mỗi mô hình GPT-4o và Gemini-1.5-Flash trong hai tháng 15/06--15/08/2023. Thí nghiệm mở rộng gồm 1.000 tác tử cùng tương tác xã hội, trong đó 10\%, 20\%, 40\% hoặc 80\% giao dịch mỗi ngày suốt một tháng 15/06--15/07/2023 (Hình~\ref{fig:scaling}); riêng Hình~\ref{fig:agents-1000} kéo dài năm tháng đến 15/11/2023 nhưng không ghi rõ tỷ lệ kích hoạt. Do các thí nghiệm dùng cửa sổ thời gian khác nhau, cần đối chiếu đúng từng thiết lập.
 
 \section{Kết quả cấp vi mô}
 \label{sec:results-micro}
@@ -31,18 +31,20 @@ Hình~\ref{fig:belief-price} minh họa vòng phản hồi boom--bust giữa bel
 \FloatBarrier
 \section{Ablation và độ ổn định}
 \label{sec:results-ablation}
-Bảng~\ref{tab:ablation} cho thấy bỏ BDI làm RMSE tăng từ 0,02 lên 0,07 và tương quan giảm từ 0,77 xuống 0,34; bỏ tính dị biệt làm tương quan giảm xuống -0,61. Tuy nhiên, không phải mọi chỉ tiêu đều xấu hơn: trong biến thể w/o Hetero., Lev. Effect 0,13 và $\alpha+\beta=0,90$ gần dữ liệu thật hơn các giá trị đầy đủ 0,11 và 0,89. Đây là lý do không nên tóm tắt ablation bằng kết luận mọi thành phần đều cải thiện mọi chỉ số.
+Bảng~\ref{tab:ablation} so sánh mô hình đầy đủ với hai biến thể: \textit{w/o BDI} (bỏ vòng nhận thức, tác tử chỉ phản ứng thụ động) và \textit{w/o Hetero.} (gán chiến lược và thiên kiến đồng nhất). Thiếu BDI làm giảm độ bám giá và làm yếu đặc trưng đuôi dày lẫn biến động bất đối xứng, khẳng định vai trò của suy luận nhận thức. Thiếu tính dị biệt còn kéo lợi suất về gần phân phối chuẩn và đảo chiều tương quan sang âm, cho thấy sự đa dạng chiến lược là thiết yếu. Tuy nhiên, không phải mọi chỉ tiêu đều xấu đi khi \textit{w/o Hetero.} vẫn có hiệu ứng đòn bẩy và tổng GARCH tiệm cận dữ liệu thật.
 \input{tables/ablation}
 
-Bảng~\ref{tab:social-ablation} bổ sung bằng chứng trực tiếp về thành phần xã hội: với 100 tác tử trong hai tháng, bỏ tương tác làm RMSE tăng từ 0,02 lên 0,18 và tương quan giảm từ 0,77 xuống -0,50. Kết quả cho thấy độ nhạy với tương tác trong thiết lập công bố, nhưng không tự chứng minh rò rỉ dữ liệu bằng không. Một thí nghiệm riêng với 100 tác tử GPT-4o trong một tháng cho thấy bỏ cập nhật belief hoặc bỏ bước desire đều làm sai số tăng (Bảng~\ref{tab:bdi-ablation}). Cửa sổ khác nhau nên không so sánh trực tiếp độ lớn sai số giữa các bảng.
+Khi vô hiệu hóa mạng xã hội (Bảng~\ref{tab:social-ablation}), sai số tăng vọt và tương quan đảo sang âm, cho thấy tác tử chịu chi phối mạnh bởi tương tác thời gian thực thay vì chỉ phản ứng với dữ liệu lịch sử (dù chưa đủ loại trừ hoàn toàn rò rỉ tri thức tiền huấn luyện). Ở mức chi tiết hơn của vòng BDI (Bảng~\ref{tab:bdi-ablation}), giữ cố định niềm tin (\textit{w/o Belief Update}) và đặc biệt là bỏ bước truy vấn thông tin chủ động (\textit{w/o Desire}) đều làm sai số tăng rõ rệt. Nhìn chung, để tái hiện hiện tượng vĩ mô chân thực, mô hình cần kết hợp đồng thời suy luận nhận thức, đa dạng hành vi và tương tác xã hội.
 \input{tables/ablation-social-bdi}
 
-Bảng~\ref{tab:stability} trình bày trung bình và RSD\% (trong ngoặc). RSD cao, chẳng hạn 63,17\% ở GARCH-$\alpha$ của GPT-4o, cho thấy biến động giữa các lượt chạy. RSD không phải sai số tuyệt đối và cũng không phải khoảng tin cậy 95\%.
+Về độ lặp lại qua ba lượt chạy (Bảng~\ref{tab:stability}), cả GPT-4o và Gemini-1.5-Flash đều giữ được các stylized facts về mặt định tính, trong đó Gemini-1.5-Flash có độ ổn định (RSD) tốt hơn trên toàn bộ chỉ tiêu. Dù vậy, biên độ dao động của một số tham số như GARCH-$\alpha$ vẫn rất lớn (trên 60\%), cho thấy giá trị hệ số cụ thể còn nhạy với tính ngẫu nhiên giữa các lần chạy.
 \input{tables/stability}
 
 \section{Khả năng mở rộng}
 \label{sec:results-scaling}
-Trong thí nghiệm 1.000 tác tử, tăng tỷ lệ tác tử giao dịch từ 10\% lên 80\% làm khối lượng tăng và RMSE/MAE chỉ số giảm theo Hình~\ref{fig:scaling}. Kết luận này chỉ áp dụng cho chỉ số giá trong cửa sổ một tháng; hình không chứng minh mọi stylized fact đều cải thiện.
-\begin{figure}[htbp]\centering\includegraphics[width=.62\linewidth]{assets/figures/fig15-scaling.pdf}\caption[Khả năng mở rộng]{Khối lượng và sai số chỉ số theo tỷ lệ tác tử giao dịch. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 15, tr. 10.}\label{fig:scaling}\end{figure}
-\begin{figure}[htbp]\centering\includegraphics[width=.82\linewidth]{assets/figures/fig16-1000-agents.pdf}\caption[Chuỗi chỉ số 1.000 tác tử]{So sánh chỉ số mô phỏng và chỉ số thật với 1.000 tác tử. Trục ngày kéo dài đến 15/11/2023, không khớp với thời lượng một tháng trong chú thích 6 của bài báo; không dùng riêng hình này để xác nhận cửa sổ 15/06--15/07. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 16, tr. 10.}\label{fig:agents-1000}\end{figure}
+Với 1.000 tác tử cùng tương tác xã hội, việc nâng dần tỷ lệ tác tử giao dịch từ 10\% lên 80\% vừa tăng khối lượng khớp lệnh vừa kéo sai số chỉ số giảm đơn điệu (Hình~\ref{fig:scaling}). Kết quả phản ánh hiệu ứng ``trí tuệ tập thể'': quần thể giao dịch lớn tạo môi trường tổng hợp thông tin giàu hơn, giúp cơ chế khám phá giá vững chắc hơn, dù hình mới đánh giá độ bám giá ngắn hạn chứ chưa kiểm chứng các stylized facts.
+\begin{figure}[htbp]\centering\includegraphics[width=.62\linewidth]{assets/figures/fig15-scaling.pdf}\caption[Khả năng mở rộng]{Khối lượng giao dịch và sai số chỉ số theo tỷ lệ tác tử giao dịch (1.000 tác tử, 15/06--15/07/2023). Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 15, tr. 10.}\label{fig:scaling}\end{figure}
+
+Trên khung thời gian năm tháng (Hình~\ref{fig:agents-1000}), chuỗi giá của 1.000 tác tử vẫn bám khá sát xu hướng thực mà không bị vỡ mô hình, ngoại trừ nhịp lệch rõ hơn ở cuối kỳ (bài báo cũng chưa nêu rõ tỷ lệ kích hoạt, sai số định lượng hay chi phí tính toán đi kèm). Tựu trung, tương tác vi mô ở quy mô đủ lớn có thể tự hình thành các hiện tượng vĩ mô mang đặc tính thống kê gần với thị trường thực.
+\begin{figure}[htbp]\centering\includegraphics[width=.82\linewidth]{assets/figures/fig16-1000-agents.pdf}\caption[Chuỗi chỉ số 1.000 tác tử]{Chỉ số mô phỏng và chỉ số thực với 1.000 tác tử giai đoạn 15/06--15/11/2023 (bài báo không nêu rõ tỷ lệ kích hoạt và sai số định lượng). Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 16, tr. 10.}\label{fig:agents-1000}\end{figure}
 
