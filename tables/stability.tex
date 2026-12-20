@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption[Độ lặp lại theo mô hình nền]{Kết quả trung bình qua ba lượt chạy, kèm RSD\% trong ngoặc; cột cuối là một lượt tham chiếu.}
+\label{tab:stability}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Chỉ tiêu & GPT-4o (3 lượt) & Gemini-1.5-Flash (3 lượt) & TwinMarket (1 lượt)\\
+\midrule
+RMSE & 0,023 (31,13\%) & 0,024 (16,34\%) & 0,020\\
+MAE & 0,026 (36,21\%) & 0,020 (23,12\%) & 0,020\\
+Kurtosis & 4,433 (20,85\%) & 4,886 (8,25\%) & 5,24\\
+Lev. & 0,060 (43,01\%) & 0,108 (16,52\%) & 0,11\\
+GARCH-$\alpha$ & 0,047 (63,17\%) & 0,032 (61,67\%) & 0,06\\
+GARCH-$\beta$ & 0,780 (27,41\%) & 0,897 (13,26\%) & 0,83\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+{\footnotesize Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Bảng 10, Phụ lục B.3, tr. 28. RSD\% là độ lệch chuẩn tương đối, không phải sai số tuyệt đối hay khoảng tin cậy. Lượt tham chiếu và ba lượt kiểm tra dùng các cửa sổ mô phỏng khác nhau.}
+\end{table}

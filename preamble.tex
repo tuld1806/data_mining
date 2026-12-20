@@ -1,0 +1,23 @@
+% Cấu hình gói lệnh, font chữ và bố cục cho XeLaTeX
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage[vietnamese]{babel}
+\usepackage[left=30mm,right=20mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{setspace}
+\setstretch{1.3}
+\usepackage{xcolor}
+\definecolor{uetblue}{RGB}{0,71,127}
+\usepackage{graphicx,booktabs,tabularx,longtable,array,amsmath,amssymb}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\renewcommand{\bibfont}{\small}
+\usepackage{caption}
+\DeclareCaptionFont{reportcaption}{\fontsize{10}{12}\selectfont}
+\captionsetup{font=reportcaption,labelfont=bf}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\pagestyle{plain}

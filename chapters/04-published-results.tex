@@ -1,0 +1,48 @@
+\chapter{Thiết kế đánh giá và kết quả do tác giả công bố}
+\label{chap:results}
+
+\section{Ba thiết lập thí nghiệm}
+\label{sec:results-setups}
+Bài báo không dùng một cấu hình duy nhất~\citep{yang2025twinmarket}. Thí nghiệm chính có 100 tác tử GPT-4o trong năm tháng, bắt đầu ngày 15/06/2023. Thí nghiệm ổn định chạy ba lượt cho mỗi mô hình GPT-4o và Gemini-1.5-Flash trong hai tháng 15/06--15/08/2023. Thí nghiệm mở rộng có 1.000 tác tử trong một tháng 15/06--15/07/2023, với 10\%, 20\%, 40\% hoặc 80\% tác tử giao dịch mỗi ngày; toàn bộ 1.000 tác tử vẫn tương tác xã hội. Chú thích 6 của bài báo ghi thời lượng một tháng, nhưng Hình 16 vẽ trục ngày 15/06--15/11/2023. Báo cáo ghi nhận bất nhất này, không tự gán Hình 16 vào cửa sổ một tháng. Các thiết lập có độ dài và mục đích khác nhau nên không được gộp thành một kết quả duy nhất.
+
+\section{Kết quả cấp vi mô}
+\label{sec:results-micro}
+Trong thí nghiệm chính, Hình~\ref{fig:gini} cho thấy hệ số Gini tăng dần và tỷ trọng tài sản của nhóm giàu nhất tăng; các giá trị đọc từ đồ thị chỉ là xấp xỉ. Bảng~\ref{tab:micro-results} cho thấy nhóm Top 10\% theo lợi nhuận có lợi nhuận trung bình 6,65\% và turnover 4,02\%, trong khi Bottom 50\% có lợi nhuận -10,52\% và turnover 7,03\%. Đây là mô tả theo nhóm xếp hạng, không chứng minh turnover cao gây ra lợi nhuận thấp hay tạo ra một chiến lược tối ưu.
+\input{tables/micro-results}
+\begin{figure}[htbp]\centering\includegraphics[width=.55\linewidth]{assets/figures/fig06-gini.pdf}\caption[Phân phối tài sản]{Hệ số Gini và tỷ trọng tài sản theo thời gian; giá trị đọc từ đồ thị là xấp xỉ. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 6, tr. 6.}\label{fig:gini}\end{figure}
+
+\section{Bốn stylized facts}
+\label{sec:results-facts}
+Bảng~\ref{tab:stylized-facts} chép các chỉ tiêu chính. TwinMarket có kurtosis 5,24, thấp hơn dữ liệu thật 7,26 nhưng cao hơn hai baseline. Chỉ số lợi suất âm là 0,11, nằm giữa ABM-HPM 0,05 và ABM-BH 0,19. SF III chỉ được báo cáo dưới dạng $p<0,01$, vì vậy không cho phép so sánh độ lớn tương quan. GARCH $\alpha+\beta$ của TwinMarket là 0,89, thấp hơn dữ liệu thật 0,95.
+\input{tables/stylized-facts}
+\begin{figure}[htbp]\centering\begin{minipage}{.76\linewidth}\includegraphics[width=\linewidth]{assets/figures/fig07-fat-tails.pdf}\captionof{figure}[Đuôi dày]{Phân phối đuôi dày. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 7, tr. 6.}\label{fig:fat-tails}\end{minipage}\par\medskip\begin{minipage}{.76\linewidth}\includegraphics[width=\linewidth]{assets/figures/fig08-negative-returns.pdf}\captionof{figure}[Phản ứng lợi suất âm]{Phản ứng giữa cú giảm ban đầu và lợi suất âm trễ. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 8, tr. 7.}\label{fig:negative-returns}\end{minipage}\end{figure}
+Hình~\ref{fig:negative-returns} minh họa phản ứng bất đối xứng sau cú giảm. Đây là chỉ số theo định nghĩa của tác giả, không nên tự đổi tên thành một phép đo leverage khác.
+\begin{figure}[htbp]\centering\begin{minipage}{.76\linewidth}\includegraphics[width=\linewidth]{assets/figures/fig09-volume-return.pdf}\captionof{figure}[Volume--return]{Liên hệ giữa thay đổi volume và log-return. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 9, tr. 7.}\label{fig:volume-return}\end{minipage}\par\medskip\begin{minipage}{.76\linewidth}\includegraphics[width=\linewidth]{assets/figures/fig10-volatility.pdf}\captionof{figure}[Biến động theo cụm]{Biến động theo cụm. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 10, tr. 7.}\label{fig:volatility}\end{minipage}\end{figure}
+Hình~\ref{fig:volume-return} cho thấy volume--return cùng biến động, nhưng bảng chỉ báo $p<0,01$ nên không thể suy ra tương quan mạnh hơn mô hình khác. Hình~\ref{fig:volatility} minh họa các cụm biến động cao/thấp; tổng GARCH gần một phù hợp với persistence nhưng không xác nhận toàn bộ quá trình giống dữ liệu thật.
+
+\section{Niềm tin, giá và tin đồn}
+\label{sec:results-emergence}
+Hình~\ref{fig:belief-price} minh họa vòng phản hồi boom--bust giữa belief và giá. Trong kịch bản tin đồn tiêu cực, tỷ lệ Sell/Buy tăng từ 0,495 lên 0,997. Chênh lệch 27,5\% là mức định giá trung bình của nhóm chịu tác động thấp hơn baseline theo chú thích của bài báo; không được diễn giải thành giá thị trường giảm 27,5\%. Hình~\ref{fig:rumor} giữ ba panel về belief, tỷ lệ bán/mua và chỉ số giá.
+\begin{figure}[htbp]\centering\includegraphics[width=.62\linewidth]{assets/figures/fig11-belief-price.pdf}\caption[Đồng tiến hóa belief--giá]{Giá chỉ số chuẩn hóa và belief. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 11, tr. 8.}\label{fig:belief-price}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.64\linewidth,trim=0bp 0bp 264.5bp 0bp,clip]{assets/figures/fig14-rumor.pdf}\par\smallskip
+\includegraphics[width=.64\linewidth,trim=133bp 0bp 131.5bp 0bp,clip]{assets/figures/fig14-rumor.pdf}\par\smallskip
+\includegraphics[width=.64\linewidth,trim=266bp 0bp 0bp 0bp,clip]{assets/figures/fig14-rumor.pdf}\caption[Lan truyền tin đồn]{Lan truyền tin đồn qua belief, Sell/Buy và giá; ba panel được tách và phóng lớn, giữ nguyên dữ liệu nguồn. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 14, tr. 9.}\label{fig:rumor}\end{figure}
+
+\FloatBarrier
+\section{Ablation và độ ổn định}
+\label{sec:results-ablation}
+Bảng~\ref{tab:ablation} cho thấy bỏ BDI làm RMSE tăng từ 0,02 lên 0,07 và tương quan giảm từ 0,77 xuống 0,34; bỏ tính dị biệt làm tương quan giảm xuống -0,61. Tuy nhiên, không phải mọi chỉ tiêu đều xấu hơn: trong biến thể w/o Hetero., Lev. Effect 0,13 và $\alpha+\beta=0,90$ gần dữ liệu thật hơn các giá trị đầy đủ 0,11 và 0,89. Đây là lý do không nên tóm tắt ablation bằng kết luận mọi thành phần đều cải thiện mọi chỉ số.
+\input{tables/ablation}
+
+Bảng~\ref{tab:social-ablation} bổ sung bằng chứng trực tiếp về thành phần xã hội: với 100 tác tử trong hai tháng, bỏ tương tác làm RMSE tăng từ 0,02 lên 0,18 và tương quan giảm từ 0,77 xuống -0,50. Kết quả cho thấy độ nhạy với tương tác trong thiết lập công bố, nhưng không tự chứng minh rò rỉ dữ liệu bằng không. Một thí nghiệm riêng với 100 tác tử GPT-4o trong một tháng cho thấy bỏ cập nhật belief hoặc bỏ bước desire đều làm sai số tăng (Bảng~\ref{tab:bdi-ablation}). Cửa sổ khác nhau nên không so sánh trực tiếp độ lớn sai số giữa các bảng.
+\input{tables/ablation-social-bdi}
+
+Bảng~\ref{tab:stability} trình bày trung bình và RSD\% (trong ngoặc). RSD cao, chẳng hạn 63,17\% ở GARCH-$\alpha$ của GPT-4o, cho thấy biến động giữa các lượt chạy. RSD không phải sai số tuyệt đối và cũng không phải khoảng tin cậy 95\%.
+\input{tables/stability}
+
+\section{Khả năng mở rộng}
+\label{sec:results-scaling}
+Trong thí nghiệm 1.000 tác tử, tăng tỷ lệ tác tử giao dịch từ 10\% lên 80\% làm khối lượng tăng và RMSE/MAE chỉ số giảm theo Hình~\ref{fig:scaling}. Kết luận này chỉ áp dụng cho chỉ số giá trong cửa sổ một tháng; hình không chứng minh mọi stylized fact đều cải thiện.
+\begin{figure}[htbp]\centering\includegraphics[width=.62\linewidth]{assets/figures/fig15-scaling.pdf}\caption[Khả năng mở rộng]{Khối lượng và sai số chỉ số theo tỷ lệ tác tử giao dịch. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 15, tr. 10.}\label{fig:scaling}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.82\linewidth]{assets/figures/fig16-1000-agents.pdf}\caption[Chuỗi chỉ số 1.000 tác tử]{So sánh chỉ số mô phỏng và chỉ số thật với 1.000 tác tử. Trục ngày kéo dài đến 15/11/2023, không khớp với thời lượng một tháng trong chú thích 6 của bài báo; không dùng riêng hình này để xác nhận cửa sổ 15/06--15/07. Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Hình 16, tr. 10.}\label{fig:agents-1000}\end{figure}
+
