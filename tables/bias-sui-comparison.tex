@@ -1,0 +1,42 @@
+% Hai bảng giữ nguyên cấu trúc và các thống kê được trình bày trong Bảng 19--20 của bài báo gốc.
+\begin{table}[htbp]
+  \centering
+  \caption[Thống kê thiên kiến của mẫu TwinMarket]{Thống kê mô tả các thiên kiến hành vi trong mẫu Xueqiu của TwinMarket.}
+  \label{tab:bias-sui-ours}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+    \toprule
+    & $N$ & Mean & STD & Q1 & Med & Q3 & $t$ & Wilcoxon $p$ \\
+    \midrule
+    Disposition effect   & 639 & 6.734  & 17.145 & 0.000  & 1.852  & 6.244  & (9.92)    & 0.000 \\
+    Lottery preference   & 639 & 0.202  & 0.346  & 0.000  & 0.000  & 0.252  & (14.79)   & 0.000 \\
+    Underdiversification & 639 & -0.077 & 0.145  & -0.111 & 0.000  & -0.000 & (-13.48)  & 0.000 \\
+    Turnover             & 639 & 5.617  & 13.864 & 0.504  & 1.374  & 4.562  & (10.23)   & 0.000 \\
+    \bottomrule
+  \end{tabular*}
+  \par\smallskip
+  {\footnotesize Nguồn: Bảng 19, tr.~36.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption[Thống kê thiên kiến trong nghiên cứu Sui]{Thống kê mô tả các thiên kiến hành vi trong mẫu được báo cáo bởi Sui.}
+  \label{tab:bias-sui-study}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+    \toprule
+    & $N$ & Mean & STD & Q1 & Med & Q3 & $t$ & Wilcoxon $p$ \\
+    \midrule
+    Disposition effect   & 4371 & 4.163  & 7.532 & 0.160  & 1.868  & 5.908  & (36.54)    & 0.000 \\
+    Lottery preference   & 4369 & 6.491  & 9.130 & 0.000  & 2.495  & 9.708  & (46.99)    & 0.000 \\
+    Underdiversification & 4394 & -1.086 & 0.657 & -1.536 & -1.041 & -0.580 & (-109.61)  & 0.000 \\
+    Turnover             & 4386 & 5.960  & 7.382 & 1.501  & 3.180  & 7.166  & (53.47)    & 0.000 \\
+    \bottomrule
+  \end{tabular*}
+  \par\smallskip
+  {\footnotesize Nguồn: Bảng 20, tr.~36.}
+\end{table}

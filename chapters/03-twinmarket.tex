@@ -26,18 +26,46 @@ Bảng~\ref{tab:data-sources} chép lại năm nhóm nguồn được nêu trong
 
 Cách cập nhật dữ liệu trong mô phỏng phụ thuộc loại chỉ báo (Phụ lục C, Bảng 16, tr. 33). Thông tin chung và thông tin doanh nghiệp giữ tĩnh, ngoại trừ ngày tăng theo đồng hồ mô phỏng. Các tỷ số cơ bản được tính lại từ giá mô phỏng và giá trị nền ban đầu, chẳng hạn P/E bằng giá mô phỏng chia cho EPS ban đầu, P/B bằng giá mô phỏng chia cho BVPS ban đầu. Giá, khối lượng và chỉ báo kỹ thuật lại phát sinh từ giao dịch mô phỏng; các đường trung bình được tính trên chuỗi mô phỏng đó. Vì vậy, dữ liệu CSMAR đóng vai trò neo ban đầu, không đồng nghĩa hệ thống nạp giá tương lai vào mỗi ngày chạy.
 
-Một điểm cần giữ rõ trong toàn báo cáo là sự khác nhau giữa tập cổ phiếu nguồn và các biến mô phỏng. CSMAR được mô tả là tập 50 cổ phiếu lớn và thanh khoản cao thuộc SSE 50 trên Sở Giao dịch Chứng khoán Thượng Hải. Ở bước tổng hợp theo ngành, tác giả tạo 10 chỉ số ngành mô phỏng để làm không gian hành vi chung. Do đó, 50 là số mã được dùng làm dữ liệu đầu vào, còn 10 là số chiều ngành dùng khi biểu diễn giao dịch và dựng mạng.
+Đối với nguồn tin và công bố doanh nghiệp, Phụ lục C.3 thống kê hơn một triệu bài viết tin tức, trung bình khoảng 220 token mỗi bài và 2.860 bài mỗi ngày. CNINFO cung cấp khoảng 5,6 nghìn công bố doanh nghiệp, với độ dài trung bình 21.283 token mỗi tài liệu và khoảng 15 tài liệu mỗi ngày. Hình 26 minh họa số lượng tin tức trung bình được tổng hợp theo từng khoảng 14 ngày trong năm 2023, đồng thời chia tin theo các nhóm chủ đề như xã hội, kinh tế, giải trí và nhóm khác. Như vậy, hình này cho thấy quy mô và cơ cấu chủ đề của dòng tin mà tác tử có thể tiếp nhận, không chỉ đơn thuần là số lượng bài viết.
+
+Một điểm cần phân biệt là sự khác nhau giữa tập cổ phiếu nguồn và các biến mô phỏng. CSMAR được mô tả là tập 50 cổ phiếu lớn và có tính thanh khoản cao thuộc chỉ số SSE 50 trên Sở Giao dịch Chứng khoán Thượng Hải. Từ tập cổ phiếu này, tác giả tổng hợp thành 10 chỉ số ngành để đại diện cho các lĩnh vực khác nhau. Vì vậy, 50 là số lượng cổ phiếu dùng làm dữ liệu đầu vào, còn 10 là số lượng chỉ số ngành được sử dụng trong mô phỏng.
+
+Giá trị của chỉ số ngành $k$ tại thời điểm $t$ được tính bằng trung bình có trọng số của tỷ lệ biến động giá các cổ phiếu thành phần:
+\begin{equation}
+  I_{k,t}=I_{k,0}\sum_{j=1}^{N_k}
+  w_{j,0}^{(k)}\frac{P_{j,t}}{P_{j,0}},
+  \label{eq:tm-sector-index}
+\end{equation}
+trong đó $I_{k,t}$ là giá trị chỉ số ngành $k$ tại thời điểm $t$, còn $I_{k,0}$ là giá trị cơ sở của chỉ số tại thời điểm bắt đầu mô phỏng. $N_k$ là số cổ phiếu thành phần của ngành $k$; $P_{j,t}$ và $P_{j,0}$ lần lượt là giá cổ phiếu $j$ tại thời điểm $t$ và thời điểm khởi tạo. Trọng số $w_{j,0}^{(k)}$ được xác định dựa trên vốn hóa thị trường của từng cổ phiếu tại thời điểm bắt đầu mô phỏng và được giữ cố định trong suốt quá trình mô phỏng. Do đó, cổ phiếu có vốn hóa ban đầu lớn hơn sẽ có ảnh hưởng lớn hơn đến giá trị chỉ số ngành. Công thức trên cho phép chỉ số phản ánh biến động giá chung của các cổ phiếu thành phần, trong khi vẫn duy trì mức độ ảnh hưởng tương đối của từng cổ phiếu theo trọng số ban đầu~\citep{yang2025twinmarket}.
 
 \section{Khởi tạo tác tử, hồ sơ và thiên kiến}
 \label{sec:tm-persona}
 
 \subsection{Từ hồ sơ giao dịch đến hồ sơ nhân vật}
 
-Hồ sơ nhân vật là tập thuộc tính được đưa vào lời nhắc hệ thống của tác tử. Quy trình công bố trong bài báo bắt đầu từ hồ sơ và giao dịch Xueqiu, sau đó ước lượng bốn nhóm thiên kiến: hiệu ứng bán sớm cổ phiếu lãi/giữ cổ phiếu lỗ (Disposition Effect), ưa thích cổ phiếu dạng xổ số (Lottery Preference), đa dạng hóa danh mục kém (Underdiversification), và tỷ lệ quay vòng cao gắn với giao dịch quá mức hoặc quá tự tin (Turnover/Overconfidence). Các thuộc tính này được kết hợp với đặc điểm nhân khẩu học, phong cách đầu tư và lịch sử hành động để tạo hồ sơ tổng hợp. Phân phối hồ sơ được đối chiếu với kết quả khảo sát người dùng Sui được dẫn trong bài báo; phép đối chiếu nhằm kiểm tra tính hợp lý của mẫu, không chứng minh rằng mẫu 639 người đại diện cho toàn bộ nhà đầu tư.
+Hồ sơ nhân vật là tập thuộc tính được đưa vào lời nhắc hệ thống của tác tử. Quy trình công bố trong bài báo bắt đầu từ hồ sơ và giao dịch Xueqiu, sau đó ước lượng bốn nhóm thiên kiến: hiệu ứng bán sớm cổ phiếu lãi/giữ cổ phiếu lỗ (Disposition Effect), ưa thích cổ phiếu dạng xổ số (Lottery Preference), đa dạng hóa danh mục kém (Underdiversification), và tỷ lệ quay vòng giao dịch (Turnover), trong đó mức quay vòng cao có thể liên quan đến sự quá tự tin hoặc phản ứng quá mức trước biến động thị trường. Các thuộc tính này được kết hợp với đặc điểm nhân khẩu học và xã hội để tạo hồ sơ tổng hợp. Phân phối hồ sơ được đối chiếu với kết quả nghiên cứu Sui được dẫn trong bài báo; phép đối chiếu nhằm kiểm tra mức độ phù hợp của các đặc trưng hành vi, không chứng minh rằng mẫu 639 người đại diện cho toàn bộ nhà đầu tư.
+
+Để đối chiếu theo đúng cách trình bày của bài báo, Bảng~\ref{tab:bias-sui-ours} và Bảng~\ref{tab:bias-sui-study} lần lượt trình bày thống kê của mẫu Xueqiu gồm 639 người dùng và mẫu tham chiếu trong nghiên cứu Sui.
+
+\input{tables/bias-sui-comparison}
+
+Trung vị của Disposition Effect khá gần nhau (1,852 so với 1,868), trong khi giá trị trung bình của Turnover cũng tương đối gần (5,617 so với 5,960), dù độ phân tán và các phân vị của chỉ tiêu này vẫn khác. Ngược lại, Lottery Preference và Underdiversification có khác biệt rõ hơn về trung bình và trung vị. Vì vậy, có thể nói hai mẫu có một vài điểm tương đồng ở một số thống kê, nhưng không đủ cơ sở để kết luận hai phân phối giống nhau.
 
 Tác giả phân tầng tác tử theo điểm ``rationality'': khoảng 40\% thuộc nhóm Fundamental và 60\% thuộc nhóm Technical. Đây là tham số thiết kế tham chiếu khảo sát A-share, không phải ước lượng tự nhiên đã được chứng minh trên một tổng thể không quan sát. Trong cùng thiết lập, 10\% tác tử có điểm rationality cao nhất được cấp vốn ban đầu gấp 10 lần các tác tử còn lại. Cách làm này tạo điều kiện quan sát phân hóa tài sản và ảnh hưởng của năng lực, nhưng cũng làm tăng sự bất bình đẳng ngay tại thời điểm khởi tạo; vì vậy cần tách cơ chế này khỏi kết luận về bất bình đẳng do tương tác.
 
+\subsection{Khởi tạo lịch sử giao dịch}
+\label{sec:tm-initial-trades}
+
+Sau khi xác định hồ sơ nhân vật, chiến lược đầu tư và các thiên kiến hành vi, TwinMarket tiếp tục tạo lịch sử giao dịch ban đầu cho từng tác tử. Mục đích của bước này là giúp mỗi tác tử có một điểm xuất phát hợp lý trong mô phỏng, thay vì bắt đầu với danh mục hoàn toàn trống hoặc sử dụng nguyên vẹn lịch sử của một nhà đầu tư thật.
+
+Trước hết, nhóm tác giả phân tích một tập dữ liệu giao dịch thực đã được ẩn danh. Từ các bản ghi có thông tin về ngành, họ rút ra những đặc điểm chính của từng nhà đầu tư, bao gồm tần suất giao dịch, mức độ ưu tiên đối với từng ngành (được biểu diễn bằng phân phối xác suất), xu hướng mua hoặc bán và phân phối khối lượng giao dịch. Với mỗi tác tử tổng hợp đã có hồ sơ và lời nhắc định hướng, hệ thống chọn ngẫu nhiên mẫu hành vi của một nhà đầu tư trong dữ liệu thực để làm khuôn tham chiếu.
+
+Dựa trên khuôn tham chiếu đó, một chuỗi giao dịch tổng hợp được sinh bằng phương pháp lấy mẫu ngẫu nhiên. Số lượng giao dịch được tạo dựa trên số giao dịch lịch sử của nhà đầu tư mẫu, có thêm một mức biến thiên nhỏ. Ngày giao dịch được lấy mẫu lại trong khoảng thời gian mà dữ liệu thực bao phủ; ngành được giao dịch, chiều giao dịch (mua hoặc bán) và khối lượng giao dịch được lấy mẫu theo sở thích cũng như phân phối quan sát được từ nhà đầu tư mẫu. Nhờ vậy, chuỗi mới giữ được những đặc trưng hành vi chính nhưng không phải bản sao trực tiếp của các giao dịch cá nhân ban đầu.
+
+Các bản ghi sau khi sinh được tổng hợp thành lịch sử giao dịch ban đầu, qua đó thiết lập danh mục nắm giữ giả định và thể hiện những khuynh hướng đầu tư ban đầu của tác tử, chẳng hạn các ngành thường được quan tâm hoặc tần suất mua bán. Lịch sử này đồng thời là cơ sở chính để khởi tạo mạng xã hội ban đầu. Những tác tử có mối quan tâm đầu tư giao nhau, ví dụ thường xuyên giao dịch cùng ngành, có thể được gán xác suất kết nối hoặc ảnh hưởng lẫn nhau cao hơn. Nói cách khác, mạng ban đầu được hình thành một phần từ sự tương đồng trong hoạt động đầu tư, trước khi tiếp tục thay đổi dưới tác động của các tương tác trong mô phỏng~\citep{yang2025twinmarket}.
+
 \subsection{Niềm tin ban đầu và không đồng nhất thang đo}
+\label{sec:tm-belief-init}
 
 Trung bình của phân phối niềm tin khởi tạo được xác định từ phân vị lịch sử của BRAR tại ngày bắt đầu mô phỏng, rồi ánh xạ phân vị đó sang thang 0--10; ví dụ phân vị 70\% tương ứng điểm 7. Riêng phương sai dùng để lấy mẫu Gaussian được xấp xỉ bằng phương sai BRAR trong cửa sổ 20 phiên giao dịch quanh ngày bắt đầu. Đây là hai phép tính khác nhau. Ở thân bài và định nghĩa BDI, điểm sentiment lại được mô tả là trung bình năm chiều trên thang 1--5: nền tảng kinh tế, định giá, xu hướng ngắn hạn, tâm lý xung quanh và tự tin. Phụ lục D.3 dùng thang 0--10, còn Hình 11 hiển thị khoảng 5,00--6,50. Báo cáo giữ nguyên các mô tả chưa nhất quán của nguồn, không tự quy đổi chúng thành một thang duy nhất.
 
