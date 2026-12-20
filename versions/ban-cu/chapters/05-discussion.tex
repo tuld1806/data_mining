@@ -1,0 +1,44 @@
+\chapter{Đánh giá, phản biện và khả năng tái lập}
+
+Chương IV tường thuật kết quả do tác giả công bố; chương này là đánh giá của nhóm dựa trên chính các bằng chứng đó. Báo cáo không chạy lại mã nguồn, không gọi API LLM và không tạo kết quả thực nghiệm mới.
+
+\section{Ưu điểm}
+
+Thứ nhất, TwinMarket neo persona vào dữ liệu hành vi và giữ tính dị biệt giữa các tác tử~\citep{yang2025twinmarket}. Bốn thiên kiến được trích từ Xueqiu, còn tỷ lệ Fundamental/Technical 40\%/60\% và vốn gấp mười của nhóm rationality cao là giả định thiết kế tham chiếu khảo sát. Nhờ vậy mô hình có đường nối rõ từ khai phá hồ sơ giao dịch tới hành vi mô phỏng.
+
+Thứ hai, vòng belief--desire--intention làm rõ kênh phản hồi. Tác tử cập nhật niềm tin, tìm thông tin và biến ý định thành giao dịch; Hình~\ref{fig:belief-price} và ablation ``w/o BDI'' cho thấy cách cơ chế nhận thức liên quan đến vòng boom--bust và các stylized facts. Đây là ưu điểm về khả năng giải thích, nhưng chỉ có ý nghĩa khi biến belief được định nghĩa nhất quán.
+
+Thứ ba, mạng xã hội động nối cấp vi mô với cấp vĩ mô. Weighted Jaccard và các nút trung tâm cho phép tin tức hoặc tin đồn lan qua nhóm tương đồng. Thí nghiệm tin đồn làm Sell/Buy tăng từ 0,495 lên 0,997 và định giá trung bình của nhóm chịu tác động thấp hơn 27,5\% so với baseline; 27,5\% là chênh lệch định giá giữa nhóm, không phải mức giảm của toàn thị trường.
+
+\section{Giới hạn phạm vi và thiết kế}
+
+Kết quả được xây dựng quanh dữ liệu A-share Trung Quốc. 50 cổ phiếu SSE 50 là nguồn dữ liệu, còn 10 chỉ số ngành mô phỏng là đối tượng tổng hợp khác; không nên coi hai quy mô này là một. Call auction theo ngày, biên độ $\pm10\%$ và môi trường gần zero-sum là giản lược có ích để cô lập tương tác nhưng không bao gồm khớp lệnh liên tục, bán khống hay dòng vốn ngoại sinh.
+
+Tỷ lệ 40\%/60\% và vốn gấp mười có thể ảnh hưởng trực tiếp đến phân hóa tài sản, nhưng bài báo không chứng minh đây là phân phối tự nhiên của toàn thị trường. Chi phí và tính ngẫu nhiên của LLM cũng giới hạn độ lặp lại: Bảng~\ref{tab:stability} ghi RSD GARCH-$\alpha$ 63,17\% với GPT-4o và 61,67\% với Gemini. Ba lượt chạy là kiểm tra hữu ích nhưng vẫn ít so với số seed, prompt và cửa sổ thời gian có thể có.
+
+\section{Các điểm cần phản biện}
+
+\begin{table}[htbp]
+\centering
+\caption[Các vấn đề kỹ thuật]{Các vấn đề ảnh hưởng cách diễn giải kết quả.}
+\label{tab:critical-review}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Vấn đề & Bằng chứng & Ảnh hưởng & Kiểm tra đề xuất\\
+\midrule
+Thang belief & Thân bài/E.1: 1--5; D.3: Gaussian 0--10; Hình~\ref{fig:belief-price}: 5,00--6,50. & Không so sánh được mức belief nếu chưa biết quy đổi. & Công bố chuẩn hóa và chạy lại cùng một thang.\\
+BRAR và cutoff & D.3 dùng cửa sổ 20 phiên ``centered around'' ngày bắt đầu. & Có thể dùng một phần dữ liệu sau ngày khởi chạy. & Chốt ngày cuối dữ liệu trước khi mô phỏng.\\
+SF III & Bảng 4 của bài báo chỉ ghi $p<0,01$. & Không biết độ lớn hay hướng tương quan. & Báo cáo hệ số, khoảng tin cậy và số quan sát.\\
+Ablation không đơn điệu & w/o Hetero. Corr. $=-0,61$, nhưng Lev. $=0,13$ và $\alpha+\beta=0,90$. & Không phải mọi cột đều xấu hơn. & Đánh giá đa mục tiêu, không chọn một chỉ số đơn lẻ.\\
+RSD lớn & GPT-4o GARCH-$\alpha$: 63,17\%; Lev.: 43,01\%. & Mức hệ số cụ thể chưa ổn định. & Tăng seed/lượt và báo cáo phân phối.\\
+Leakage & Vẫn giữ ngày/tháng như June 15th; ablation xã hội không chứng minh loại trừ tri thức tiền huấn luyện. & Chưa chứng minh kiểm soát leakage tuyệt đối. & Cutoff chặt, tên giả và kiểm tra trực tiếp mã nguồn.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tái lập và hướng mở rộng}
+
+Checklist NeurIPS của bài báo đánh dấu cam kết cung cấp mã nguồn và ghi trang dự án \url{https://freedomintelligence.github.io/TwinMarket}~\citep{yang2025twinmarket}. Trong phạm vi báo cáo, nhóm chỉ xác minh tuyên bố này từ PDF, chưa truy cập hoặc chạy tài nguyên; vì vậy không gọi báo cáo là một phép tái lập.
+
+Nhóm đề xuất: khóa cutoff dữ liệu trước ngày chạy; sử dụng nhiều seed và nhiều mô hình trong đủ năm tháng; thử thị trường khác và khớp lệnh liên tục; bổ sung effect size, độ lớn tương quan và phân tích độ nhạy; cuối cùng kiểm tra trực tiếp mã nguồn với checksum cho dữ liệu và đầu ra. Đây là đề xuất tương lai, không phải kết quả nhóm đã thực hiện.

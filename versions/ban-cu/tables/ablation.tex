@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption[Thí nghiệm loại bỏ BDI và tính dị biệt]{Thí nghiệm loại bỏ thành phần; mũi tên là quy ước của tác giả.}
+\label{tab:ablation}
+\scriptsize
+\begin{tabular}{lrrrrrrr}
+\toprule
+Biến thể & RMSE$\downarrow$ & MAE$\downarrow$ & Corr.$\uparrow$ & Kurtosis$\uparrow$ & Lev.$\uparrow$ & GARCH-$\alpha$ & GARCH-$\beta$\\
+\midrule
+TwinMarket & 0,02 & 0,02 & 0,77 & 5,24 & 0,11 & 0,06 & 0,83\\
+\textit{w/o BDI} & 0,07 & 0,05 & 0,34 & 4,25 & 0,05 & 0,03 & 0,76\\
+\textit{w/o Hetero.} & 0,09 & 0,08 & -0,61 & 3,58 & 0,13 & 0,05 & 0,85\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Nguồn: Yang và cộng sự~\citep{yang2025twinmarket}, Bảng 5, tr. 9.}
+\end{table}

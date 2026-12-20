@@ -1,0 +1,20 @@
+% Bảng nguồn dữ liệu được chép từ Bảng 2 và Phụ lục C của bài báo gốc.
+\begin{table}[htbp]
+  \centering
+  \caption[Những nguồn dữ liệu của TwinMarket]{Các nguồn dữ liệu được dùng để khởi tạo tác tử, xây dựng hệ thống gợi ý và cập nhật môi trường thị trường. Số liệu là do tác giả TwinMarket công bố trong Bảng 2 và Phụ lục C~\citep{yang2025twinmarket}.}
+  \label{tab:data-sources}
+  \small
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.20\linewidth} >{\raggedright\arraybackslash}p{0.20\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.18\linewidth}}
+    \toprule
+    Mục đích & Nguồn & Quy mô hoặc thời kỳ & Kiểu dữ liệu \\
+    \midrule
+    Khởi tạo hồ sơ người dùng & Xueqiu & 639 người dùng; 11.965 bản ghi giao dịch & Hồ sơ và chi tiết giao dịch \\
+    Khuyến nghị cổ phiếu & Guba (Eastmoney) & 83.246 bản ghi giao dịch & Chi tiết giao dịch \\
+    Cập nhật dữ liệu cơ bản & CSMAR & Tháng 01--12/2023; 50 cổ phiếu lớn và thanh khoản cao thuộc SSE 50 & Dữ liệu cổ phiếu \\
+    Cơ sở tri thức thế giới & Sina và 10jqka & Tháng 01--12/2023; khoảng 1.044.000 tin, trung bình 220 token và khoảng 2.860 tin/ngày & Bài báo tin tức \\
+    Cơ sở tri thức thế giới & CNINFO & Tháng 01--12/2023; khoảng 5,6 nghìn thông báo, trung bình 21.283 token và khoảng 15 thông báo/ngày & Thông báo doanh nghiệp \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  \parbox{0.96\linewidth}{\footnotesize\emph{Ghi chú.} ``50 cổ phiếu'' là tập dữ liệu nguồn thuộc SSE 50, không phải số lượng chỉ số được mô phỏng. Trong bước tổng hợp ngành, tác giả ánh xạ tập cổ phiếu này thành 10 chỉ số ngành mô phỏng với trọng số vốn hóa khởi tạo cố định; hai khái niệm này không được dùng thay thế cho nhau.}
+\end{table}

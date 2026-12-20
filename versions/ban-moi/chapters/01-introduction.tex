@@ -1,0 +1,30 @@
+\chapter{Giới thiệu}
+
+\section{Bài toán và động lực nghiên cứu}
+
+Dữ liệu cuối ngày cho thấy giá, khối lượng và lợi suất, nhưng ít cho biết vì sao từng nhà đầu tư đặt lệnh. Chẳng hạn, một bài đăng có thể thúc đẩy nhiều người cùng mua. Biến động giá sau đó trở thành thông tin mới cho những nhà đầu tư khác. TwinMarket lấy vòng phản hồi giữa thông tin, quyết định giao dịch và giá làm đối tượng mô phỏng.
+
+Mô hình dựa trên tác tử (Agent-Based Model, ABM) có thể mô tả vòng phản hồi đó từ quyết định của từng tác tử. Trong mô hình dùng luật cố định, việc biểu diễn cách các tác tử diễn giải cùng một tin mơ hồ hoặc thay đổi niềm tin sau khi đọc bình luận vẫn là một khó khăn. Kinh nghiệm, thiên kiến, vốn và mạng quan hệ đều có thể làm các tác tử phản ứng khác nhau.
+
+TwinMarket dùng mô hình ngôn ngữ lớn (Large Language Model, LLM) để tác tử diễn giải tin tức và bài đăng theo hồ sơ riêng. Câu hỏi của bài báo là liệu quyết định của các tác tử dị biệt, khi kết hợp với mạng xã hội động và cơ chế khớp lệnh, có tái hiện được các đặc trưng thống kê của thị trường hay không~\citep{yang2025twinmarket}. Việc tái hiện phân phối đuôi dày hoặc biến động theo cụm vẫn để ngỏ khả năng dự báo giá ngoài mẫu.
+
+\section{Thông tin bài báo, tác giả và đơn vị}
+
+\textit{TwinMarket: A Scalable Behavioral and Social Simulation for Financial Markets} xuất hiện tại Hội nghị lần thứ 39 về Xử lý Thông tin Thần kinh (NeurIPS 2025). Tám tác giả gồm Yuzhe Yang, Yifei Zhang, Minghao Wu, Kaidi Zhang, Yunmiao Zhang, Honghai Yu, Yan Hu và Benyou Wang~\citep{yang2025twinmarket} (tr. 1).
+
+Các tác giả thuộc CUHK--Shenzhen, Nanjing University và Jiangsu Key Laboratory of Digital Finance. Trang đầu bài báo công bố địa chỉ dự án \url{https://freedomintelligence.github.io/TwinMarket}.
+
+\section{Ba đóng góp chính}
+
+\subsection{Căn chỉnh với thế giới thực}
+
+Trong \textit{Real-World Alignment}, dữ liệu từ Xueqiu, Guba, cổ phiếu SSE 50, tin tức và thông báo doanh nghiệp tham gia xác định thiên kiến, chiến lược và trạng thái ban đầu của tác tử (tr. 4).
+
+\subsection{Mô hình hóa tương tác động}
+
+Trong \textit{Dynamic Interaction Modeling}, lịch sử giao dịch và tương tác làm thay đổi cạnh mạng. Tác tử vì thế có thể nhận các bài đăng khác ở lượt kế tiếp, đồng thời quan sát giá và danh mục do hệ thống khớp lệnh cập nhật (Hình 2, tr. 3--4).
+
+\subsection{Mô phỏng có khả năng mở rộng}
+
+\textit{Scalable Market Simulations} hướng tới 1.000+ tác tử có tương tác. Bảng 1 (tr. 3) đối chiếu thiết kế này với CompeteAI (2 tác tử cạnh tranh), EconAgent (100 tác tử không tương tác) và ASFM (hai chiến lược, không tương tác). Thí nghiệm mở rộng 1.000 tác tử ở tr. 10 được đối chiếu với thiết lập chính trong Chương~\ref{chap:results}.
+

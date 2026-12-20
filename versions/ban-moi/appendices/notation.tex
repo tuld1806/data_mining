@@ -1,0 +1,63 @@
+\chapter{Tổng hợp ký hiệu và công thức}
+\label{app:notation}
+
+Phụ lục này tập hợp các ký hiệu dùng trong Chương~\ref{chap:twinmarket}. Công thức mạng và điểm độ nóng theo Mục 3.3 và Phụ lục E.3; công thức BDI theo Phụ lục E.2, tr. 40 của bài báo; các quy ước xử lý chưa được bài báo nêu rõ được đánh dấu trong phần ghi chú, không tự bổ sung vào mô hình.
+
+\begingroup
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\linewidth} >{\raggedright\arraybackslash}p{0.45\linewidth} >{\raggedright\arraybackslash}p{0.27\linewidth}}
+\caption{Ký hiệu chính trong phương pháp TwinMarket}\label{tab:notation-main}\\
+\toprule
+Ký hiệu & Ý nghĩa & Ghi chú \\
+\midrule
+\endfirsthead
+\toprule
+Ký hiệu & Ý nghĩa & Ghi chú \\
+\midrule
+\endhead
+$u,v,u_t$ & Tác tử/người dùng; $u_t$ là tác tử đích tại thời điểm $t$ & $u,v\in V$ \\
+$V,E$ & Tập đỉnh và tập cạnh của mạng xã hội & $G=(V,E)$ \\
+$i$ & Chỉ số ngành trong không gian giao dịch & Không đồng nhất với 50 mã cổ phiếu nguồn \\
+$T(u,i)$ & Các thời điểm tác tử $u$ giao dịch ngành $i$ & Dùng để tính cường độ suy giảm \\
+$\Delta t$ & Khoảng thời gian từ giao dịch đến thời điểm dựng mạng & Đơn vị theo quy ước mô phỏng \\
+$\lambda$ & Hệ số suy giảm thời gian & Bài báo đặt $\lambda=0{,}5$ \\
+$w(u,i)$ & Cường độ giao dịch suy giảm của $u$ trên ngành $i$ & $\sum_{t\in T(u,i)}e^{-\lambda\Delta t}$ \\
+$S(u_1,u_2)$ & Độ tương đồng Jaccard có trọng số & So sánh các vector $w$ \\
+$\tau$ & Ngưỡng tạo kết nối/nhận thông tin & Bài báo đặt $\tau=0{,}2$ \\
+$p$ & Một bài đăng trong mạng xã hội & Có $t_p,u_p,d_p$ \\
+$t_p,t_c$ & Thời điểm đăng bài và thời điểm hiện tại & Dùng trong điểm độ nóng \\
+$u_p,d_p$ & Lượt thích và không thích của bài $p$ & Miền của logarit cần được kiểm tra \\
+$\alpha,\epsilon$ & Hằng số chuẩn hóa thời gian và hằng số chống chia cho không & Chọn theo cơ chế điểm độ nóng \\
+$h(p)$ & Điểm độ nóng của bài đăng $p$ & Xếp hạng top-$k$ bài mỗi ngày \\
+$\mathbf{B}_t$ & Trạng thái niềm tin tại thời điểm $t$ & Cập nhật từ $\mathbf{S}_t,H_t,N_t$ \\
+$\mathbf{S}_t$ & Vector điểm niềm tin năm chiều & $\mathbf{S}_t\in\mathbb{R}^{5}$ \\
+$H_t,N_t$ & Lịch sử giao dịch/dữ liệu thị trường; tin tức/bài đăng & Đầu vào của niềm tin \\
+$D_t,Q_t$ & Mong muốn; truy vấn thông tin & Mục tiêu phát sinh từ niềm tin \\
+$I_t,C_t$ & Ý định; ràng buộc hiện tại & Vốn, vị thế và sở thích \\
+$\mathcal{A}$ & Tập hành động & Mua, bán, giữ và hành động xã hội \\
+$\mathrm{RMSE},\mathrm{MAE}$ & Sai số so sánh chuỗi chỉ số & Chỉ dùng khi đọc kết quả tác giả công bố \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Công thức nền}
+
+\begin{align}
+ w(u,i)&=\sum_{t\in T(u,i)}\exp(-\lambda\Delta t), \\
+ S(u_1,u_2)&=\frac{\sum_i\min\{w(u_1,i),w(u_2,i)\}}
+ {\sum_i\max\{w(u_1,i),w(u_2,i)\}}, \\
+ h(p)&=\frac{\log_{10}(u_p-d_p+1)}{(T_p+1)^{1{,}8}},
+ \qquad T_p=\max\!\left(\frac{t_c-t_p}{\alpha},\epsilon\right), \\
+ \mathbf{B}_t&=f(\mathbf{S}_t,H_t,N_t),\qquad
+ D_t=g(\mathbf{B}_t,Q_t),\\
+ I_t&=h(\mathbf{B}_t,D_t,C_t)\in\mathcal{A},\\
+ \mathrm{Agent}_{t+1}&=\mathrm{BDIcycle}(\mathrm{Agent}_t,\mathrm{Environment}_t).
+\end{align}
+
+Trong công thức điểm độ nóng, nếu $u_p-d_p+1\leq0$ thì logarit không xác định trên số thực. Bài báo không quy định rõ cắt ngưỡng, loại bỏ hay biến đổi bài đăng; đây là điểm cần ghi nhận khi tái lập. Tương tự, phần mô tả niềm tin có bất nhất giữa thang 1--5 và thang khởi tạo 0--10; phụ lục này giữ nguyên ký hiệu, không ngầm quy đổi hai thang.
+
+Ký hiệu hàm $h$ trong biểu thức ý định BDI và ký hiệu $h(p)$ cho điểm độ nóng được dùng ở hai ngữ cảnh khác nhau trong bài báo; khi cần, chúng được phân biệt bằng đối số thay vì xem là cùng một đại lượng.
+
+\section{Quy ước diễn giải}
+
+Ký hiệu ``50 cổ phiếu'' chỉ tập mã SSE 50 dùng làm nguồn dữ liệu cơ bản; ``10 chỉ số ngành'' chỉ không gian tổng hợp dùng trong mô phỏng. Ký hiệu $\lambda$ và $\tau$ là tham số dựng mạng, không phải tham số được ước lượng từ kết quả vĩ mô. Các công thức và chú thích trong phụ lục này theo Yang và cộng sự~\citep{yang2025twinmarket}; số liệu thực nghiệm được trình bày ở chương kết quả là số do tác giả công bố, không phải phép chạy lại của nhóm.

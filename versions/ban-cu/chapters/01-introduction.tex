@@ -1,0 +1,35 @@
+\chapter{Giới thiệu}
+
+\section{Bài toán và động lực nghiên cứu}
+
+Thị trường tài chính được hình thành từ rất nhiều quyết định riêng lẻ, nhưng dữ liệu quan sát cuối ngày thường chỉ cho thấy các đại lượng tổng hợp như giá, khối lượng và lợi suất. Khoảng cách giữa hành vi vi mô và mẫu hình vĩ mô là một vấn đề trung tâm của mô phỏng thị trường. Một nhà đầu tư có thể mua vì tin vào một bài đăng, trong khi nhiều nhà đầu tư cùng quan điểm lại tạo ra khối lượng và biến động đủ lớn để ảnh hưởng đến nhóm khác. Quan hệ phản hồi giữa niềm tin, hành động và giá khiến thị trường khó được mô tả bằng một quy tắc tĩnh.
+
+Mô hình dựa trên tác tử (Agent-Based Model, ABM) mô tả từng thực thể với trạng thái, quy tắc và khả năng tương tác rồi quan sát hiện tượng nảy sinh. Tuy nhiên, các mô hình dùng luật cố định thường khó biểu diễn việc diễn giải tin tức mơ hồ, thay đổi niềm tin hoặc ảnh hưởng của lời nói giữa các nhà đầu tư. Tính dị biệt cũng dễ bị thu hẹp thành vài tham số, trong khi quyết định thực tế chịu tác động đồng thời của kinh nghiệm, thiên kiến, vốn và mạng quan hệ.
+
+Mô hình ngôn ngữ lớn (Large Language Model, LLM) mở ra một hướng bổ sung cho ABM. LLM có thể đọc mô tả bằng ngôn ngữ tự nhiên, duy trì hồ sơ hành vi, giải thích lý do và phản ứng với thông tin xã hội. Khả năng này không biến LLM thành một nhà đầu tư thực; nó cung cấp cơ chế sinh quyết định phong phú hơn cho tác tử mô phỏng. TwinMarket đặt câu hỏi liệu dữ liệu hành vi thật, hồ sơ tác tử dị biệt, vòng nhận thức và mạng xã hội động có thể cùng tạo ra một thị trường mô phỏng vừa có ý nghĩa ở cấp cá thể vừa tái hiện đặc trưng thống kê ở cấp tổng thể hay không~\citep{yang2025twinmarket}.
+
+Đây là bài toán mô phỏng cơ chế nảy sinh, không phải cam kết dự báo giá ngoài mẫu. Một hệ thống có thể tái tạo phân phối đuôi dày hoặc biến động theo cụm mà vẫn không dự báo chính xác phiên kế tiếp. Vì vậy, báo cáo tách hai câu hỏi: tác giả xây dựng cơ chế vi mô nào, và bằng chứng công bố cho thấy cơ chế ấy tạo ra quy luật vĩ mô nào.
+
+\section{Thông tin bài báo, tác giả và đơn vị}
+
+Bài báo có tiêu đề chính xác là \textit{TwinMarket: A Scalable Behavioral and Social Simulation for Financial Markets}, xuất hiện tại Hội nghị lần thứ 39 về Xử lý Thông tin Thần kinh (NeurIPS 2025). Trang đầu bản PDF liệt kê tám tác giả: Yuzhe Yang, Yifei Zhang, Minghao Wu, Kaidi Zhang, Yunmiao Zhang, Honghai Yu, Yan Hu và Benyou Wang~\citep{yang2025twinmarket} (tr. 1). Các tác giả thuộc CUHK--Shenzhen, Nanjing University và Jiangsu Key Laboratory of Digital Finance. Thông tin đơn vị dùng để định danh công trình, không phải để suy luận chất lượng phương pháp.
+
+Trang đầu cũng ghi địa chỉ dự án \url{https://freedomintelligence.github.io/TwinMarket}. Đây là địa chỉ do bài báo công bố; trong phạm vi báo cáo, nhóm chưa kiểm tra độc lập trạng thái truy cập hoặc khả năng chạy mã nguồn. Những chương sau vì thế dựa trên PDF và hình, bảng trong PDF.
+
+\section{Ba đóng góp chính}
+
+\subsection{Căn chỉnh với thế giới thực}
+
+Đóng góp \textit{Real-World Alignment} dùng dữ liệu hành vi và thông tin thị trường để neo việc tạo tác tử. Bài báo mô tả dữ liệu từ Xueqiu, Guba, cổ phiếu SSE 50, tin tức và thông báo doanh nghiệp (tr. 4). Dữ liệu tham gia xác định thiên kiến, chiến lược và trạng thái ban đầu, thay vì chỉ làm chuỗi đối chiếu ở đầu ra. Bảng 1 (tr. 3) cho thấy TwinMarket muốn kết hợp dữ liệu thực với nhiều tác tử có tương tác. Dữ liệu thật làm quá trình khởi tạo có cơ sở quan sát hơn, nhưng không tự động chứng minh toàn bộ hành vi ngoài mẫu đã được tái tạo.
+
+\subsection{Mô hình hóa tương tác động}
+
+Đóng góp \textit{Dynamic Interaction Modeling} đưa mạng xã hội vào vòng lặp thị trường. Tác tử quan sát các bài đăng được lọc theo tương đồng hành vi và thời gian, rồi có thể thích, không thích, đăng lại hoặc tạo nội dung. Cạnh mạng thay đổi khi lịch sử giao dịch và tương tác thay đổi. Do đó, cấp vi mô không chỉ gửi lệnh mà còn thay đổi môi trường thông tin; hệ thống khớp lệnh và mạng động cùng phản hồi về giá, khối lượng và trạng thái danh mục (Hình 2, tr. 3--4).
+
+\subsection{Mô phỏng có khả năng mở rộng}
+
+Đóng góp \textit{Scalable Market Simulations} hướng tới hàng trăm đến hơn một nghìn tác tử có tương tác. Bảng 1 (tr. 3) so sánh CompeteAI với 2 tác tử cạnh tranh; EconAgent với 100 tác tử không tương tác; ASFM với hai chiến lược, không tương tác; và TwinMarket với 1.000+ tác tử có tương tác phong phú. Đây là bảng so sánh thiết kế do tác giả tổng hợp, không phải đánh giá độc lập trong cùng điều kiện. Bài báo có một thiết lập mở rộng 1.000 tác tử trong một tháng (tr. 10), trong khi thiết lập chính dùng 100 tác tử GPT-4o trong năm tháng. Đây là các thí nghiệm khác nhau, không phải một cấu hình duy nhất. Khả năng mở rộng chỉ có ý nghĩa nếu tính dị biệt và tương tác vẫn được giữ lại khi tăng số tác tử.
+
+\section{Phạm vi và cấu trúc báo cáo}
+
+Báo cáo giải thích kiến trúc, tổng hợp kết quả do tác giả công bố và phản biện giới hạn diễn giải; không trình bày thực nghiệm mới của nhóm. Chương II nêu kiến thức nền; Chương III mô tả phương pháp; Chương IV phân tích kết quả; Chương V phản biện và bàn về tái lập; Chương VI kết luận.

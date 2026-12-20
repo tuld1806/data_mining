@@ -1,0 +1,59 @@
+\chapter{Kiến thức nền và liên hệ môn Khai phá dữ liệu}
+
+Trong TwinMarket, hồ sơ giao dịch định hình hành vi của tác tử, mạng xã hội lọc thông tin tác tử nhận được, còn chuỗi giá và khối lượng cung cấp dữ liệu để đánh giá mô phỏng.
+
+\section{Mô hình dựa trên tác tử và giới hạn luật cố định}
+
+Trong mô hình dựa trên tác tử (Agent-Based Model, ABM), hệ thống được mô tả từ dưới lên. Mỗi tác tử có trạng thái riêng, nhận quan sát, áp dụng quy tắc rồi tạo hành động; môi trường cập nhật sau các hành động đó và cung cấp quan sát mới. Khi lặp lại chu trình, các mẫu ở cấp toàn hệ thống có thể xuất hiện mà không được viết trực tiếp thành quy tắc vĩ mô~\citep{bonabeau2002abm}. Không tác tử nào được lệnh tạo ``đuôi dày'', nhưng sự phối hợp của nhiều lệnh có thể tạo ra các lợi suất cực đoan.
+
+Ví dụ, vốn và danh mục giới hạn lệnh mà một tác tử có thể đặt. Sau khi các lệnh được khớp, giá mới và trạng thái danh mục trở thành đầu vào của lượt quyết định kế tiếp. Hình 2 (tr. 3--4) của bài báo đặt vòng phản hồi này cùng với phản hồi từ mạng xã hội động~\citep{yang2025twinmarket}.
+
+Với luật ``mua nếu giá tăng'', tác tử có thể mua dù diễn giải mức tăng do tin tốt hay do đám đông. TwinMarket dùng LLM để biểu diễn những khác biệt trong cách đọc thông tin, đồng thời giữ dữ liệu giao dịch, trạng thái thị trường và quy tắc khớp lệnh ở dạng có cấu trúc.
+
+\section{Tác tử dựa trên mô hình ngôn ngữ lớn}
+
+Tác tử dựa trên mô hình ngôn ngữ lớn (Large Language Model, LLM agent) là tác tử trong đó LLM chuyển trạng thái và thông tin đầu vào thành diễn giải hoặc hành động. Trong TwinMarket, LLM nằm trong một hồ sơ nhân vật (persona) có chiến lược, thiên kiến, vốn và niềm tin; đầu ra đi qua ràng buộc giao dịch và mạng xã hội của mô phỏng. Cách tách này giữ phần suy luận bằng ngôn ngữ khỏi phần hạch toán và khớp lệnh. Nghiên cứu về generative agents cũng kết hợp LLM với ký ức, phản tư và lập kế hoạch để tạo hành vi cá thể và xã hội~\citep{park2023generative}; kết quả đó cung cấp bối cảnh kiến trúc, chưa xác nhận tính đúng đắn của mô phỏng tài chính.
+
+Tác tử dùng LLM có thể phản ứng khác nhau qua các lượt gọi, còn chi phí tăng theo số tác tử. Một khó khăn riêng của dữ liệu lịch sử là thông tin thị trường có thể đã xuất hiện trong dữ liệu tiền huấn luyện. Phụ lục E.6 (tr. 43) mô tả các biện pháp giảm rò rỉ như ẩn năm, ẩn danh mã và ablation. Mục~\ref{sec:tm-leakage} trình bày giới hạn của các biện pháp này.
+
+\section{Khung nhận thức BDI}
+
+BDI là viết tắt của \textit{Belief--Desire--Intention}, hay Niềm tin--Mong muốn--Ý định. Khung BDI phân biệt thông tin mà tác tử tin, mục tiêu và cam kết hành động~\citep{rao1995bdi}. \textit{Belief} là trạng thái mà tác tử tin về kinh tế, định giá, xu hướng, tâm lý xung quanh và năng lực của mình. \textit{Desire} là mục tiêu hoặc nhu cầu tìm kiếm thông tin nảy sinh từ trạng thái đó. \textit{Intention} là lựa chọn đã cam kết, chẳng hạn mua, bán, giữ, thích, không thích hoặc đăng lại.
+
+Sau khi đọc một tin mới, tác tử có thể điều chỉnh định giá (\textit{belief}), tìm thêm thông tin (\textit{desire}) rồi quyết định có đặt lệnh hay không (\textit{intention}). Phản hồi từ giao dịch và tương tác xã hội đi vào lượt đánh giá tiếp theo. Độ nhất quán của trạng thái niềm tin còn phụ thuộc cách chấm điểm và khởi tạo được trình bày ở Mục~\ref{sec:tm-persona}.
+
+\section{Tính dị biệt và thiên kiến hành vi}
+
+Nếu mọi tác tử có cùng vốn, chiến lược và cách đọc tin tức, mô hình khó tạo phân phối kết quả phong phú. Tính dị biệt (heterogeneity) là việc chủ động gán khác nhau về thuộc tính, thiên kiến, chiến lược và vốn. TwinMarket trích xuất bốn thiên kiến từ 639 người dùng Xueqiu: hiệu ứng bán sớm cổ phiếu lãi/giữ cổ phiếu lỗ (Disposition Effect), ưa thích cổ phiếu dạng xổ số (Lottery Preference), đa dạng hóa kém (Underdiversification) và quay vòng cao gắn với quá tự tin (Turnover/Overconfidence) (tr. 4; Phụ lục D.2, tr. 35--37)~\citep{yang2025twinmarket}.
+
+Disposition Effect mô tả xu hướng bán khoản lãi sớm và giữ khoản lỗ lâu~\citep{shefrin1985disposition}, ảnh hưởng thời điểm bán và độ dài nắm giữ; Lottery Preference ảnh hưởng lựa chọn tài sản có kết quả lệch; Underdiversification làm tập trung vị thế; Turnover làm tăng số lần giao dịch. Tác giả chia 40\% tác tử thành Fundamental và 60\% thành Technical, đồng thời cho 10\% nhóm rationality cao vốn gấp mười lần. Đây là giả định thiết kế tham chiếu khảo sát A-share, không phải phân phối tự nhiên đã được chứng minh cho toàn bộ nhà đầu tư.
+
+\section{Mạng xã hội động và lan truyền thông tin}
+
+Mạng xã hội động biểu diễn tác tử bằng đỉnh và quan hệ bằng cạnh có trọng số thay đổi theo thời gian. TwinMarket ưu tiên các giao dịch gần đây khi tính độ tương đồng giữa tác tử (tr. 5, Phụ lục E.3, tr. 40--41). Trường nhận thức dùng độ tương đồng, ngưỡng kết nối và thời điểm đăng để xác định tập bài mà mỗi tác tử có thể thấy.
+
+Trong tập bài đã lọc, điểm độ nóng (hot score) xếp hạng nội dung theo lượt thích, lượt không thích và tuổi bài đăng. Ngưỡng kết nối quyết định ai có thể thấy bài, còn điểm độ nóng quyết định bài nào được ưu tiên. Hai bước này có thể làm nổi bật tác tử có độ trung tâm cao hoặc củng cố buồng vang trong các nhóm giao dịch tương đồng.
+
+\section{Bốn đặc trưng thống kê thực nghiệm}
+
+TwinMarket dùng bốn nhóm đặc trưng thống kê thực nghiệm (stylized facts, SF) để kiểm tra cấp vĩ mô. Đây là các quy luật thống kê thường gặp của lợi suất tài chính~\citep{cont2001stylized}, không phải bộ tiêu chí đủ để chứng minh mô hình tái tạo toàn bộ thị trường.
+
+\subsection{SF I: phân phối đuôi dày}
+Lợi suất tài chính thường có nhiều quan sát cực đoan hơn phân phối chuẩn. Hệ số nhọn (kurtosis) tóm tắt hiện tượng này. Đuôi dày nói về tần suất tương đối của cú sốc lớn, không nói thị trường luôn tăng hay giảm.
+
+\subsection{SF II: hiệu ứng đòn bẩy}
+Trong TwinMarket, SF II được đo bằng tự tương quan lợi suất âm (Negative Return Autocorrelation). Báo cáo giữ định nghĩa của tác giả, không đồng nhất nó với đòn bẩy tài chính doanh nghiệp.
+
+\subsection{SF III: khối lượng--lợi suất}
+SF III kiểm tra quan hệ giữa thay đổi khối lượng và biến động lợi suất. Bảng 4 (tr. 7) báo cáo $p<0{,}01$ cho các hệ thống được so sánh. Giá trị p không cho biết độ lớn tương quan, nên không thể dùng riêng dòng này để xếp hạng mô hình.
+
+\subsection{SF IV: biến động theo cụm}
+Biến động theo cụm mô tả việc các phiên biến động mạnh thường nối tiếp nhau, còn giai đoạn yên ắng có xu hướng kéo dài. Bài báo dùng tổng $\alpha+\beta$ của GARCH (Generalized Autoregressive Conditional Heteroskedasticity) để tóm tắt độ dai dẳng. Đây là mô tả thống kê, không phải khẳng định TwinMarket đã học đúng cơ chế kinh tế.
+
+\section{Liên hệ với môn Khai phá dữ liệu}
+
+TwinMarket có thể được đọc như một bài toán khai phá dữ liệu nhiều nguồn trước khi được đọc như bài toán LLM. Từ Xueqiu và Guba, hệ thống khai thác hồ sơ, giao dịch và nội dung; từ CSMAR, Sina, 10jqka và CNINFO, hệ thống căn chỉnh giá, tin tức và thông báo theo thời gian. Các nguồn khác nhau về quy mô, độ dài văn bản và đơn vị quan sát, nên nối khóa, chọn cửa sổ và ẩn danh thực thể là phần của phương pháp.
+
+Ở cấp biểu diễn, hồ sơ tác tử là vector kết hợp thuộc tính, thiên kiến, chiến lược và vốn. Lịch sử giao dịch có thể được biểu diễn thành trọng số theo ngành hoặc thời gian; Jaccard có trọng số biến hai lịch sử thành số dùng để lọc cạnh. Hot score là phép xếp hạng có suy giảm thời gian, tương tự hệ gợi ý mà tương tác và tuổi bài đăng cùng quyết định thứ tự. Mạng động cho phép phân tích cộng đồng, người dẫn dắt và buồng vang.
+
+Ở bước đánh giá, bốn stylized facts đối chiếu chuỗi mô phỏng với dữ liệu tham chiếu theo phân phối, quan hệ khối lượng--lợi suất và độ dai dẳng của biến động. Chất lượng đối chiếu phụ thuộc cửa sổ dùng để khởi tạo, dữ liệu mà tác tử có thể tiếp cận và mức dao động giữa các lượt chạy. Các vấn đề này liên hệ trực tiếp với cách chia dữ liệu theo thời gian và kiểm soát rò rỉ trong Khai phá dữ liệu.

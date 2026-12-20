@@ -1,0 +1,66 @@
+% Trang bìa báo cáo cuối kỳ (không đánh số trang)
+\begin{titlepage}
+\thispagestyle{empty}
+\newgeometry{left=22mm,right=22mm,top=22mm,bottom=22mm}
+\begin{spacing}{1.15}
+% Khung viền kép theo phong cách báo cáo mẫu UET (đặt ở góc trên-trái vùng văn bản)
+\noindent\begin{picture}(0,0)
+  \unitlength=1mm
+  % Khung ngoài nét mảnh màu đen (176mm x 263mm, lùi ra ngoài vùng văn bản 5mm)
+  \put(-5,-258){\color{black}\linethickness{0.4pt}\framebox(176,263){}}
+  % Khung trong nét đậm màu xanh UET (171mm x 258mm)
+  \put(-2.5,-255.5){\color{uetblue}\linethickness{2.2pt}\framebox(171,258){}}
+\end{picture}%
+\vspace*{-4mm}
+
+\begin{center}
+  {\fontsize{14}{17}\selectfont\bfseries \UniversityName\par}
+  \vspace{2mm}
+  {\fontsize{14}{17}\selectfont\bfseries \SchoolName\par}
+  \vspace{2mm}
+  {\color{black}\rule{75mm}{0.5pt}\par}
+
+  \vspace{12mm}
+  \includegraphics[width=46mm]{assets/logo/Logo_UET.pdf}\par
+
+  \vspace{12mm}
+  {\fontsize{20}{24}\selectfont\bfseries \ReportType\par}
+  \vspace{3mm}
+  {\fontsize{16}{20}\selectfont\bfseries MÔN HỌC: \MakeUppercase{\CourseName}\par}
+
+  \vspace{9mm}
+  \begin{minipage}{0.88\linewidth}
+    \centering
+    {\fontsize{15}{20}\selectfont\bfseries Chủ đề: \ReportTitle\par}
+  \end{minipage}
+\end{center}
+
+\vspace{14mm}
+\begin{center}
+\begin{tabular}{@{}p{48mm}p{68mm}p{26mm}@{}}
+\if\relax\detokenize\expandafter{\InstructorName}\relax\else
+  Giảng viên hướng dẫn: & \multicolumn{2}{@{}l}{\textbf{\InstructorName}} \\[4mm]
+\fi
+  \GroupName: & Nguyễn Đức Mạnh & (24020218) \\[1.5mm]
+              & Nguyễn Doãn Bảo Long & (24020207) \\[1.5mm]
+              & Lê Đình Tuấn & (24020344) \\[1.5mm]
+              & Lê Hoàng Anh & (24020009) \\[1.5mm]
+              & Nguyễn Phú Hùng & (24020146) \\[1.5mm]
+              & Đặng Duy Khánh & (24020171) \\[4mm]
+  Lớp:        & \multicolumn{2}{@{}l}{\textbf{\ClassCode}} \\
+\end{tabular}
+\end{center}
+
+\if\relax\detokenize\expandafter{\SubmissionDate}\relax
+  \vfill
+\else
+  \vfill
+  \begin{center}
+    {\fontsize{14}{17}\selectfont\bfseries \SubmissionDate\par}
+  \end{center}
+  \vspace{4mm}
+\fi
+
+\end{spacing}
+\restoregeometry
+\end{titlepage}

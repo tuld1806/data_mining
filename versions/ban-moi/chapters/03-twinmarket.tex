@@ -1,0 +1,135 @@
+\chapter{Phương pháp TwinMarket}
+\label{chap:twinmarket}
+
+TwinMarket dùng dữ liệu thực để khởi tạo tác tử và môi trường thông tin. Sau đó, lệnh giao dịch và tương tác xã hội của các tác tử cập nhật trạng thái thị trường qua từng ngày mô phỏng~\citep{yang2025twinmarket}.
+
+\section{Kiến trúc micro--macro và vòng phản hồi}
+\label{sec:tm-architecture}
+
+Mỗi hồ sơ được chuyển thành một tác tử có chiến lược, thiên kiến và lượng vốn riêng. Trong một ngày mô phỏng, tác tử quan sát tin tức, thông báo, bài đăng và trạng thái danh mục rồi dùng vòng Niềm tin--Mong muốn--Ý định (Belief--Desire--Intention, BDI) để quyết định mua, bán hoặc giữ. Tác tử cũng có thể thích, không thích, đăng hoặc đăng lại nội dung.
+
+Hình~\ref{fig:twinmarket-workflow} cho thấy hai nhánh phản hồi. Hệ thống khớp lệnh cập nhật giá chỉ số, tiền mặt và vị thế. Mạng xã hội động cập nhật kết nối và chọn bài theo mức độ tương đồng và điểm độ nóng. Khi tác tử tự đánh giá, giá, danh mục và nội dung mới lại đi vào vòng nhận thức của ngày tiếp theo.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{assets/figures/fig02-workflow.pdf}
+  \caption[Quy trình micro--macro của TwinMarket]{Quy trình mô phỏng ở cấp tác tử và cấp hệ thống. Nguồn: Yang và cộng sự, Hình 2, tr.~3~\citep{yang2025twinmarket}.}
+  \label{fig:twinmarket-workflow}
+\end{figure}
+
+\section{Nguồn dữ liệu và quy ước biến}
+\label{sec:tm-data}
+
+Bảng~\ref{tab:data-sources} chép lại năm nhóm nguồn được nêu trong Bảng 2 của bài báo. Xueqiu cung cấp 639 hồ sơ người dùng và 11.965 giao dịch để hiệu chỉnh hành vi; Guba cung cấp 83.246 giao dịch dùng cho khuyến nghị cổ phiếu; CSMAR cung cấp chuỗi dữ liệu cơ bản trong năm 2023; Sina và 10jqka cung cấp tin tức; CNINFO cung cấp thông báo doanh nghiệp. Các nguồn tin và thông báo được xem là cơ sở tri thức để tác tử truy vấn, không phải một biến duy nhất thay thế cho niềm tin.
+
+\input{tables/data-sources}
+
+Cách cập nhật dữ liệu trong mô phỏng phụ thuộc loại chỉ báo (Phụ lục C, Bảng 16, tr. 33). Thông tin chung và thông tin doanh nghiệp giữ tĩnh, ngoại trừ ngày tăng theo đồng hồ mô phỏng. Các tỷ số cơ bản được tính lại từ giá mô phỏng và giá trị nền ban đầu, chẳng hạn P/E bằng giá mô phỏng chia cho EPS ban đầu, P/B bằng giá mô phỏng chia cho BVPS ban đầu. Giá, khối lượng và chỉ báo kỹ thuật lại phát sinh từ giao dịch mô phỏng; các đường trung bình được tính trên chuỗi mô phỏng đó. Vì vậy, dữ liệu CSMAR đóng vai trò neo ban đầu, không đồng nghĩa hệ thống nạp giá tương lai vào mỗi ngày chạy.
+
+Dữ liệu CSMAR trong bài báo bao gồm 50 cổ phiếu lớn và thanh khoản cao thuộc SSE 50 trên Sở Giao dịch Chứng khoán Thượng Hải. Từ bước tổng hợp theo ngành, tác giả sử dụng 10 chỉ số ngành mô phỏng để biểu diễn giao dịch và dựng mạng. Phép đo tương đồng giao dịch vì thế dùng 10 chiều ngành.
+
+\section{Khởi tạo tác tử, hồ sơ và thiên kiến}
+\label{sec:tm-persona}
+
+\subsection{Từ hồ sơ giao dịch đến persona}
+
+Persona là tập thuộc tính được đưa vào lời nhắc hệ thống của tác tử. Quy trình công bố trong bài báo bắt đầu từ hồ sơ và giao dịch Xueqiu, sau đó ước lượng bốn nhóm thiên kiến: hiệu ứng bán sớm cổ phiếu lãi/giữ cổ phiếu lỗ (Disposition Effect), ưa thích cổ phiếu dạng xổ số (Lottery Preference), đa dạng hóa danh mục kém (Underdiversification), và tỷ lệ quay vòng cao gắn với giao dịch quá mức hoặc quá tự tin (Turnover/Overconfidence). Các thuộc tính này được kết hợp với đặc điểm nhân khẩu học, phong cách đầu tư và lịch sử hành động để tạo hồ sơ tổng hợp. Phân phối hồ sơ được đối chiếu với kết quả khảo sát người dùng Sui được dẫn trong bài báo; phép đối chiếu nhằm kiểm tra tính hợp lý của mẫu, không chứng minh rằng mẫu 639 người đại diện cho toàn bộ nhà đầu tư.
+
+Tác giả phân tầng tác tử theo điểm ``rationality'': khoảng 40\% thuộc nhóm Fundamental và 60\% thuộc nhóm Technical. Đây là tham số thiết kế tham chiếu khảo sát A-share, không phải ước lượng tự nhiên đã được chứng minh trên một tổng thể không quan sát. Trong cùng thiết lập, 10\% tác tử có điểm rationality cao nhất được cấp vốn ban đầu gấp 10 lần các tác tử còn lại. Cách làm này tạo điều kiện quan sát phân hóa tài sản và ảnh hưởng của năng lực, nhưng cũng làm tăng sự bất bình đẳng ngay tại thời điểm khởi tạo; vì vậy cần tách cơ chế này khỏi kết luận về bất bình đẳng do tương tác.
+
+\subsection{Niềm tin ban đầu và bất nhất thang đo}
+
+Hai đại lượng của phân phối niềm tin khởi tạo được tính từ BRAR theo hai cách. Trung bình lấy theo phân vị lịch sử tại ngày bắt đầu, ánh xạ sang thang 0--10 (phân vị 70\% ứng với điểm 7). Phương sai dùng để lấy mẫu Gaussian được xấp xỉ từ cửa sổ 20 phiên giao dịch quanh ngày bắt đầu. Nếu cửa sổ bao gồm các phiên sau ngày khởi chạy và được dùng trọn vẹn, tham số khởi tạo có thể chứa thông tin tương lai.
+
+Thân bài và Phụ lục E.1 mô tả điểm sentiment là trung bình năm chiều trên thang 1--5, gồm nền tảng kinh tế, định giá, xu hướng ngắn hạn, tâm lý xung quanh và tự tin. Phụ lục D.3 dùng thang 0--10, trong khi Hình 11 hiển thị khoảng 5,00--6,50 (tr. 4, 8 và 38). Cách quy đổi giữa các thang chưa rõ, nên báo cáo giữ các giá trị theo từng nguồn.
+
+\section{Vòng nhận thức BDI ở cấp vi mô}
+\label{sec:tm-bdi}
+
+TwinMarket dùng BDI để tách nhận thức, mục tiêu và hành động. Với thời điểm $t$, trạng thái niềm tin được mô tả khái quát bởi
+\begin{equation}
+  \mathbf{B}_t=f(\mathbf{S}_t, H_t, N_t),
+  \label{eq:tm-belief}
+\end{equation}
+trong đó $\mathbf{S}_t\in\mathbb{R}^{5}$ là năm chiều niềm tin, $H_t$ là lịch sử giao dịch và dữ liệu thị trường, còn $N_t$ là tin tức và bài đăng đang quan sát. Mong muốn sinh từ niềm tin và truy vấn thông tin:
+\begin{equation}
+  D_t=g(\mathbf{B}_t,Q_t),
+  \label{eq:tm-desire}
+\end{equation}
+với $Q_t$ là tập câu hỏi hoặc truy vấn tới cơ sở tri thức. Ý định là kế hoạch cam kết dưới các ràng buộc:
+\begin{equation}
+  I_t=h(\mathbf{B}_t,D_t,C_t)\in\mathcal{A},
+  \label{eq:tm-intention}
+\end{equation}
+trong đó $C_t$ gồm vốn, vị thế, giới hạn giao dịch và sở thích; $\mathcal{A}$ gồm mua, bán, giữ và các hành động xã hội như thích, không thích, đăng lại.
+
+Vòng lặp một ngày có sáu bước. (1) Tác tử hình thành niềm tin từ trạng thái thị trường, lịch sử và nội dung được nhìn thấy. (2) Tác tử tạo mục tiêu, ví dụ cần phân tích một ngành hoặc kiểm tra một tin tức. (3) Tác tử lập kế hoạch và chọn ý định dưới ràng buộc vốn/vị thế. (4) Ý định được thực thi thành lệnh hoặc hành động xã hội. (5) Môi trường trả về phản hồi: lệnh có thể khớp hoặc không, giá và vị thế thay đổi, bài đăng nhận tương tác. (6) Tác tử tự đánh giá và cập nhật niềm tin cho ngày tiếp theo. Có thể viết chuyển trạng thái là
+\begin{equation}
+  \mathrm{Agent}_{t+1}=\mathrm{BDIcycle}(\mathrm{Agent}_t,\mathrm{Environment}_t).
+  \label{eq:tm-cycle}
+\end{equation}
+
+Nhật ký quyết định có thể gắn với năm chiều niềm tin và nội dung tác tử nhìn thấy. Tuy vậy, lời giải thích do LLM sinh ra không tự động là bằng chứng về cơ chế tâm lý của nhà đầu tư thật.
+
+\section{Mạng xã hội động và tổng hợp thông tin}
+\label{sec:tm-social}
+
+\subsection{Cạnh theo tương đồng giao dịch}
+
+Mạng được biểu diễn là $G=(V,E)$, với $V$ là tập tác tử và $E$ là các cạnh có trọng số. Giả định cốt lõi là tác tử có mẫu giao dịch gần nhau có khả năng chia sẻ kênh thông tin hoặc tương tác thường xuyên hơn. Với tác tử $u$, ngành $i$ và thời điểm giao dịch $t$, cường độ giao dịch suy giảm theo thời gian là
+\begin{equation}
+  w(u,i)=\sum_{t\in T(u,i)}\exp(-\lambda\,\Delta t),
+  \qquad \lambda=0{,}5,
+  \label{eq:tm-weight}
+\end{equation}
+trong đó $T(u,i)$ là các thời điểm $u$ giao dịch ngành $i$, $\Delta t$ là thời gian từ giao dịch đến thời điểm dựng mạng, và $\lambda$ điều khiển tốc độ quên. Hai tác tử được so sánh qua Jaccard có trọng số:
+\begin{equation}
+  S(u_1,u_2)=
+  \frac{\sum_i\min\{w(u_1,i),w(u_2,i)\}}
+       {\sum_i\max\{w(u_1,i),w(u_2,i)\}}.
+  \label{eq:tm-jaccard}
+\end{equation}
+Nếu $S(u_1,u_2)>\tau$ với $\tau=0{,}2$, cặp tác tử có thể tạo cạnh hoặc được đưa vào trường nhận thức của nhau. Hình~\ref{fig:social-network} minh họa mạng ở hai thời điểm: màu thể hiện nhóm ngành và độ dày dây cung thể hiện mức tương đồng tổng hợp.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{assets/figures/fig03-social-network.pdf}
+  \caption[Mạng xã hội giao dịch động]{Mạng xã hội động tại hai thời điểm, dựng từ tương đồng hành vi giao dịch. Nguồn: Yang và cộng sự, Hình 3, tr.~5~\citep{yang2025twinmarket}.}
+  \label{fig:social-network}
+\end{figure}
+
+Trọng số suy giảm làm giao dịch gần hiện tại có ảnh hưởng lớn hơn, còn $\tau$ kiểm soát độ thưa của mạng. Vì vậy, hiện tượng buồng vang hoặc người dẫn dắt dư luận cần được đọc cùng tham số dựng mạng.
+
+\subsection{Trường nhận thức và điểm độ nóng}
+
+Với tác tử đích $u_t$, tập ứng viên được lấy từ các láng giềng $u\in\mathcal{N}(u_t)$ thỏa $S(u_t,u)>\tau$. Chỉ những bài đăng $p$ của láng giềng trong cửa sổ $[t_s,t_e]$ mới được xem xét. Mỗi bài có thời điểm $t_p$, lượt thích $u_p$ và lượt không thích $d_p$. Điểm độ nóng được công bố là
+\begin{equation}
+  h(p)=\frac{\log_{10}(u_p-d_p+1)}{(T_p+1)^{1{,}8}},
+  \qquad
+  T_p=\max\!\left(\frac{t_c-t_p}{\alpha},\epsilon\right),
+  \label{eq:tm-hot-score}
+\end{equation}
+trong đó $t_c$ là thời điểm hiện tại, $\alpha$ là hằng số chuẩn hóa thời gian, $\epsilon$ ngăn chia cho không, và số mũ $1{,}8$ điều khiển suy giảm. Tác giả chọn $\alpha$ để ảnh hưởng của một bài thường kéo dài khoảng hai tuần; mỗi tác tử nhận top-$k$ bài theo $h(p)$ mỗi ngày.
+
+Nếu $u_p-d_p+1\leq 0$, biểu thức $\log_{10}$ không xác định trên tập số thực. Bài báo chưa nêu cách xử lý bài đăng rơi vào trường hợp này. Việc cắt ngưỡng, thay thế giá trị hoặc loại bài có thể cho thứ hạng khác nhau, nên đây là một quy ước cần ghi rõ khi tái lập.
+
+Hình~\ref{fig:information-flow} minh họa cách bài đăng truyền qua chuỗi đăng lại và chỉ một phần chuỗi nằm trong trường nhận thức của tác tử. Cơ chế này nối dữ liệu mạng với hành vi: nội dung được xếp hạng không chỉ bởi độ phổ biến mà còn bởi độ gần của người đăng trong không gian giao dịch. Nó tạo điều kiện cho tương đồng hành vi, ảnh hưởng xã hội và phản hồi giá cùng tồn tại.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{assets/figures/fig04-information-flow.pdf}
+  \caption[Luồng lan truyền thông tin và trường nhận thức]{Chuỗi lan truyền bài đăng và phần nội dung được tác tử quan sát trong trường nhận thức. Nguồn: Yang và cộng sự, Hình 4, tr.~5~\citep{yang2025twinmarket}.}
+  \label{fig:information-flow}
+\end{figure}
+
+\section{Khớp lệnh tập trung và cập nhật môi trường}
+\label{sec:tm-auction}
+
+Hệ thống giao dịch mô phỏng dựa trên đấu giá tập trung (call auction) theo ngày, lấy cảm hứng từ quy tắc A-share. Các lệnh được ưu tiên theo giá rồi theo thời gian: lệnh mua giá cao hơn và lệnh bán giá thấp hơn đứng trước; cùng mức giá thì lệnh đến sớm hơn đứng trước. Biên độ giá trong phiên bị giới hạn ở $\pm10\%$ so với giá đóng cửa phiên trước. Giá khớp được chọn tại mức làm cực đại hóa khối lượng có thể giao dịch giữa cung và cầu. Sau khi khớp, tiền mặt và vị thế của tác tử được cập nhật tức thời; tổng khối lượng và dòng vốn được lưu để phân tích.
+
+Đây là một phiên khớp lệnh tập trung mỗi ngày, không mô phỏng đầy đủ giao dịch liên tục trong ngày; môi trường cũng được mô tả là đóng, gần zero-sum, không có bán khống hay dòng vốn ngoại sinh. Do đó, hiện tượng vĩ mô cần được diễn giải trong phạm vi cơ chế này.
+
+\section{Kiểm soát rò rỉ dữ liệu và giới hạn diễn giải}
+\label{sec:tm-leakage}
+
+Bài báo dùng ``Day $N$'' thay năm tuyệt đối và dùng định danh trung tính cho mã cổ phiếu hoặc chỉ số. Hai biện pháp này giảm dấu hiệu nhận diện trực tiếp, dù ngày và tháng thực vẫn có thể xuất hiện. Tác giả còn đối chiếu kết quả ablation sau khi bỏ một số thành phần. Đối chiếu đó đo độ nhạy của mô phỏng với từng thành phần. Để đánh giá LLM có vận dụng tri thức lịch sử từ tiền huấn luyện hay không, cần một phép kiểm tra riêng.

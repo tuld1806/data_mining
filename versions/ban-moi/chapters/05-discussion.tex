@@ -1,0 +1,44 @@
+\chapter{Đánh giá, phản biện và khả năng tái lập}
+
+Kết quả công bố đặt ra hai câu hỏi: thành phần nào ảnh hưởng đến độ khớp của mô phỏng, và kết quả ổn định đến đâu qua các lượt chạy?
+
+\section{Ưu điểm}
+
+Việc dựng persona từ Xueqiu tạo cơ sở để lần ngược một quyết định mô phỏng về hồ sơ giao dịch và các thiên kiến được đưa vào tác tử~\citep{yang2025twinmarket}. Khi đọc kết quả phân hóa tài sản, cần tính đến các giả định bổ sung về tỷ lệ Fundamental/Technical và mức vốn ban đầu. Chênh lệch vốn đã có trước khi vòng tương tác bắt đầu.
+
+Ablation BDI và ablation tương tác xã hội cho thấy chất lượng khớp chuỗi giá nhạy với hai thành phần này trong các thiết lập đã thử (Mục~\ref{sec:results-ablation}). Cùng với diễn biến belief và giá trong Hình~\ref{fig:belief-price}, các kết quả này giúp khoanh vùng những mắt xích đáng kiểm tra. Việc so sánh trực tiếp belief giữa các thí nghiệm còn phụ thuộc cách quy đổi thang đo.
+
+Trong thí nghiệm tin đồn, đường lan truyền phụ thuộc các kết nối xác định bằng Weighted Jaccard và vị trí của các nút trung tâm. Hình~\ref{fig:rumor} tách phản ứng định giá của nhóm chịu tác động khỏi diễn biến chỉ số chung. Hai đại lượng này phản ánh phản ứng ở hai cấp khác nhau.
+
+\section{Giới hạn phạm vi và thiết kế}
+
+Phạm vi bằng chứng là thị trường mô phỏng theo dữ liệu A-share Trung Quốc, với call auction theo ngày, biên độ $\pm10\%$ và môi trường gần zero-sum. Khả năng tái hiện các kết quả trong thị trường khớp lệnh liên tục, cho phép bán khống hoặc có dòng vốn ngoại sinh cần được kiểm tra riêng.
+
+Qua ba lượt chạy cho mỗi mô hình, RSD cao ở một số hệ số đặt giới hạn cho việc diễn giải giá trị của từng lượt (Bảng~\ref{tab:stability}). Để phân biệt dao động do seed, prompt hay cửa sổ thời gian, cần thay đổi từng yếu tố qua các lần chạy có thể đối chiếu.
+
+\section{Các điểm cần phản biện}
+
+\begin{table}[htbp]
+\centering
+\caption[Các vấn đề kỹ thuật]{Các vấn đề ảnh hưởng cách diễn giải kết quả.}
+\label{tab:critical-review}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Vấn đề & Bằng chứng & Ảnh hưởng & Kiểm tra đề xuất\\
+\midrule
+Thang belief & Thân bài/E.1: 1--5; D.3: Gaussian 0--10; Hình~\ref{fig:belief-price}: 5,00--6,50. & Không so sánh được mức belief nếu chưa biết quy đổi. & Công bố chuẩn hóa và chạy lại cùng một thang.\\
+BRAR và cutoff & D.3 dùng cửa sổ 20 phiên ``centered around'' ngày bắt đầu. & Có thể dùng một phần dữ liệu sau ngày khởi chạy. & Chốt ngày cuối dữ liệu trước khi mô phỏng.\\
+SF III & Bảng 4 của bài báo chỉ ghi $p<0,01$. & Không biết độ lớn hay hướng tương quan. & Báo cáo hệ số, khoảng tin cậy và số quan sát.\\
+Ablation không đơn điệu & w/o Hetero. Corr. $=-0,61$, nhưng Lev. $=0,13$ và $\alpha+\beta=0,90$. & Không phải mọi cột đều xấu hơn. & Đánh giá đa mục tiêu, không chọn một chỉ số đơn lẻ.\\
+RSD lớn & GARCH-$\alpha$: 63,17\% với GPT-4o và 61,67\% với Gemini. Lev. của GPT-4o: 43,01\%. & Ước lượng hệ số dao động giữa các lượt. & Tăng số seed và báo cáo phân phối kết quả.\\
+Leakage & Vẫn giữ ngày/tháng như June 15th; ablation xã hội không chứng minh loại trừ tri thức tiền huấn luyện. & Chưa chứng minh kiểm soát leakage tuyệt đối. & Cutoff chặt, tên giả và kiểm tra trực tiếp mã nguồn.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tái lập và hướng mở rộng}
+
+Checklist NeurIPS ghi cam kết cung cấp mã nguồn và dẫn trang dự án \url{https://freedomintelligence.github.io/TwinMarket}~\citep{yang2025twinmarket}. Nhóm mới xác nhận cam kết này trong PDF. Khả năng truy cập và chạy mã cần được xác minh trực tiếp, kèm checksum cho dữ liệu và đầu ra nếu tiến hành tái lập.
+
+Trước hết, cần so sánh cách khởi tạo BRAR từ các phiên trước cutoff với cách dùng cửa sổ quanh ngày bắt đầu. Phép thử này đánh giá độ nhạy với việc cửa sổ có thể chứa phiên sau ngày khởi chạy. Tiếp đó, có thể lặp cấu hình chính trên cùng cửa sổ năm tháng với nhiều seed và mô hình, rồi báo cáo phân phối kết quả, hệ số tương quan và khoảng tin cậy. Sau khi có mốc đối chiếu về độ ổn định, các thử nghiệm trên thị trường khác hoặc với khớp lệnh liên tục sẽ giúp đánh giá khả năng chuyển sang thiết lập mới.
